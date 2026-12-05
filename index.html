@@ -1308,10 +1308,10 @@ button.mark{display:block;padding:0;border:0;background:none;color:inherit;font:
   }
   show(0);
   /* arrow buttons + keyboard arrows to step through sparks (scrolling just scrolls the page) */
-  const nav = document.createElement('div'); nav.className = 'spark-nav';
+  const sparkNav = document.createElement('div'); sparkNav.className = 'spark-nav';
   const mk = (lbl, d, txt) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'spark-arrow'; b.setAttribute('aria-label', lbl); b.textContent = txt; b.addEventListener('click', () => show((cur + d + SP.length) % SP.length)); return b; };
-  nav.append(mk('Previous spark area', -1, '\u2190'), mk('Next spark area', 1, '\u2192'));
-  tabsBox.after(nav);
+  sparkNav.append(mk('Previous spark area', -1, '\u2190'), mk('Next spark area', 1, '\u2192'));
+  tabsBox.after(sparkNav);
   addEventListener('keydown', e => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) || e.target.isContentEditable) return;
