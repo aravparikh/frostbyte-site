@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>FROSTBYTE 2027 · Healthcare AI Hackathon</title>
+<meta name="description" content="A free, two-week online healthcare AI hackathon for students in grades 6–12, anywhere in the world. January 2–16, 2027. One mystery prompt. $1,000 in prizes from title sponsor Vraelis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.frostbytehacks.org/">
+<meta property="og:title" content="FROSTBYTE 2027 · Healthcare AI Hackathon">
+<meta property="og:description" content="Free, two-week virtual healthcare AI hackathon for grades 6–12. Jan 2–16, 2027. One mystery prompt. $1,000 in prizes.">
+<meta property="og:site_name" content="FROSTBYTE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FROSTBYTE 2027 · Healthcare AI Hackathon">
+<meta name="twitter:description" content="Free, two-week virtual healthcare AI hackathon for grades 6–12. Jan 2–16, 2027. $1,000 in prizes.">
+<meta name="theme-color" content="#0b2436">
+<link rel="canonical" href="https://www.frostbytehacks.org/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff4d6d' d='M1 0h3v1h2V0h3v1h1v3H9v1H8v1H7v1H6v1H4V7H3V6H2V5H1V4H0V1h1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Instrument+Sans:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Event","name":"FROSTBYTE 2027: Healthcare AI Hackathon","description":"A free, two-week online healthcare AI hackathon for students in grades 6–12, anywhere in the world. One healthcare category and one mystery prompt revealed at kickoff. $1,000 in prizes from title sponsor Vraelis.","startDate":"2027-01-02T09:00:00-08:00","endDate":"2027-01-16T23:45:00-08:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","location":{"@type":"VirtualLocation","url":"https://frost-byte.devpost.com"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://docs.google.com/forms/d/e/1FAIpQLSdxoZJynf__wgqtnYIQlvPkkjw6E1CndErqss_q6dxOL3mvlw/viewform"},"organizer":{"@type":"Person","name":"Arav Parikh","email":"team@frostbytehacks.org"},"sponsor":{"@type":"Organization","name":"Vraelis","url":"https://vraelis.com/"},"url":"https://www.frostbytehacks.org/"}
+</script>
+<style>
+:root{
+  --deep:#0b2436; --deep-2:#0f3349; --deep-3:#16506b;
+  --ice:#eaf4f7; --ice-2:#d9eaf0; --line:#bdd5de;
+  --ink:#0c2535; --muted:#4a6676;
+  --cyan:#6fe3f5; --cyan-ink:#08677d;
+  --pulse:#ff4d6d; --pulse-ink:#d42a4b; --pulse-soft:#ffa3b4;
+  --display:"Unbounded",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --pixel:"Silkscreen",monospace;
+  --wrap:min(1120px,100% - 2*clamp(20px,5vw,56px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ice);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,canvas,svg{display:block}
+:focus-visible{outline:3px solid var(--pulse);outline-offset:3px;border-radius:4px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h2{font:800 clamp(30px,4.2vw,52px)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 20px}
+h3{font:600 20px/1.25 var(--display);letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--muted);max-width:58ch}
+
+/* buttons: hover and press only change opacity and transform */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:14px 22px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;transition:scale .15s ease;white-space:nowrap;cursor:pointer}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#fff;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.btn:hover::before{opacity:.18}
+.btn:active{scale:.97}
+.btn-pulse{background:var(--pulse);color:var(--deep)}
+.btn-ghost{color:#e9fbff;box-shadow:inset 0 0 0 1.5px rgba(111,227,245,.55)}
+.btn-ghost::before,.btn-line::before{background:var(--cyan)}
+.btn-ghost:hover::before,.btn-line:hover::before{opacity:.16}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;isolation:isolate}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(11,36,54,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(111,227,245,.15);opacity:0;transition:opacity .25s ease}
+.nav.solid::before,.nav.open::before{opacity:1}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:#fff;font:800 15px var(--display);letter-spacing:.04em}
+.brand svg{width:20px;height:18px}
+.navlinks{display:flex;gap:0 18px;margin-left:auto;font-size:15px}
+.navlinks a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#bfe3ee;text-decoration:none}
+.navlinks a:hover{color:#fff}
+.nav .btn{padding:10px 18px;font-size:15px}
+.menu-btn{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:rgba(111,227,245,.1);box-shadow:inset 0 0 0 1px rgba(111,227,245,.32);color:#e9fbff;cursor:pointer}
+.menu-btn svg{width:22px;height:22px;overflow:visible}
+.menu-btn rect{transform-box:fill-box;transform-origin:center;transition:transform .25s ease,opacity .2s ease}
+.nav.open .menu-btn .b1{transform:translateY(6px) rotate(45deg)}
+.nav.open .menu-btn .b2{opacity:0}
+.nav.open .menu-btn .b3{transform:translateY(-6px) rotate(-45deg)}
+.menu{position:fixed;left:0;right:0;top:64px;z-index:49;max-height:calc(100vh - 64px);overflow:auto;padding:6px clamp(20px,5vw,56px) 26px;background:var(--deep);box-shadow:0 1px 0 rgba(111,227,245,.15),0 30px 60px -30px rgba(0,0,0,.6);opacity:0;transform:translateY(-10px);transition:opacity .2s ease,transform .25s ease}
+.menu.show{opacity:1;transform:none}
+.menu-link{display:flex;align-items:center;min-height:50px;border-bottom:1px solid rgba(111,227,245,.14);color:#e9fbff;font:600 18px var(--body);text-decoration:none}
+.menu-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.skip{position:fixed;left:12px;top:-64px;z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;background:#fff;color:var(--deep);font:600 16px var(--body);text-decoration:none;transition:transform .2s ease}
+.skip:focus{transform:translateY(76px)}
+@media (max-width:1040px){.navlinks{display:none}.nav .btn{margin-left:auto}.menu-btn{display:inline-flex}}
+@media (min-width:1041px){.menu{display:none}}
+@media (max-width:420px){.nav .wrap{gap:10px}}
+
+/* hero */
+.hero{position:relative;color:#e9fbff;background:
+  radial-gradient(120% 70% at 50% 0%,var(--deep-3) 0%,transparent 60%),
+  radial-gradient(80% 60% at 85% 80%,rgba(111,227,245,.10),transparent 70%),
+  linear-gradient(180deg,var(--deep-2),var(--deep));
+  padding:120px 0 0;overflow:hidden;isolation:isolate}
+.hero .monitor{margin-bottom:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cpath d='M30 0l30 52-30 52M90 0L60 52l30 52M0 52h120' fill='none' stroke='%236fe3f5' stroke-opacity='.08' stroke-width='1'/%3E%3C/svg%3E");
+  mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent)}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;font-size:15px}
+.chip{padding:6px 12px;border-radius:999px;background:rgba(111,227,245,.10);box-shadow:inset 0 0 0 1px rgba(111,227,245,.25);color:#cdf3fb}
+.chip.red{background:rgba(255,77,109,.14);box-shadow:inset 0 0 0 1px rgba(255,77,109,.45);color:#ffd6de}
+.mark{position:relative;width:100%;height:clamp(110px,19vw,240px);margin:26px 0 6px;filter:drop-shadow(0 0 30px rgba(111,227,245,.28))}
+.mark canvas{position:absolute;inset:0;width:100%;height:100%}
+#markFill{opacity:0;transition:opacity .9s ease}
+#markFrost{transition:opacity 1.2s ease}
+.mark.done #markFill{opacity:1}
+.mark.done #markFrost{opacity:.6}
+.hero-sub{text-align:center;font-size:clamp(18px,1.9vw,23px);line-height:1.45;max-width:36ch;margin:0 auto 28px;color:#d7f2f9}
+.hero-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.monitor{position:relative;margin-top:56px;border-top:1px solid rgba(111,227,245,.18)}
+.monitor-row{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:26px 0 30px}
+.clock-label{font-size:16px;color:#9cc9d6;margin-bottom:6px}
+.clock{display:flex;gap:14px;font-family:var(--pixel)}
+.clock div{display:flex;flex-direction:column;align-items:center}
+.clock b{font:700 clamp(34px,5vw,58px)/1 var(--pixel);color:#fff;text-shadow:0 0 18px rgba(111,227,245,.55);font-variant-numeric:tabular-nums;min-width:2ch;text-align:center}
+.clock > div > span{font:400 14px var(--pixel);letter-spacing:.06em;color:#8fc4d3;margin-top:6px}
+.clock i{font:700 clamp(34px,5vw,58px)/1 var(--pixel);color:#7fcfe0;font-style:normal}
+.ecg-wrap{position:relative;height:84px}
+#ecg{width:100%;height:84px}
+.local{font-size:15px;color:#9cc9d6;margin-top:8px}
+.icicles{display:block;width:100%;height:clamp(34px,4.2vw,60px);margin-top:-1px}
+@media (max-width:720px){.monitor-row{grid-template-columns:1fr}.clock{justify-content:center}.clock-label,.local{text-align:center}.ecg-wrap{height:60px}#ecg{height:60px}}
+
+/* facts band */
+.facts{padding:36px 0 18px}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.fact{padding:18px 24px 0 0}
+.fact strong{display:block;font:800 clamp(22px,2.1vw,30px)/1.1 var(--display);letter-spacing:-.02em}
+.fact span{color:var(--muted);font-size:15px}
+@media (max-width:760px){.facts-grid{grid-template-columns:1fr 1fr;row-gap:22px}}
+
+section.block{padding:clamp(64px,9vw,120px) 0}
+
+/* prompt */
+.prompt-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:14px 18px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.kv dt{font-weight:600}
+.kv dd{margin:0;color:var(--muted)}
+.vault{position:relative;aspect-ratio:4/3.3;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#103a52,#0b2436);color:#e9fbff;box-shadow:0 40px 80px -40px rgba(11,36,54,.6);cursor:crosshair;touch-action:pan-y}
+@media (max-width:380px){.vault{aspect-ratio:auto;height:300px}}
+.vault-inner{position:absolute;inset:0;padding:clamp(22px,3vw,34px) clamp(22px,3vw,34px) 76px;display:flex;flex-direction:column}
+.vault-title{font:600 15px var(--pixel);color:var(--cyan);letter-spacing:.04em}
+.vault-text{margin-top:auto;font:800 clamp(22px,2.4vw,30px)/1.2 var(--display);letter-spacing:-.01em}
+.vault-text small{position:relative;z-index:3;display:block;width:fit-content;max-width:100%;font:500 16px/1.45 var(--body);color:var(--deep);background:#f5fbfd;padding:8px 14px;border-radius:12px;box-shadow:0 6px 16px -8px rgba(11,36,54,.45);margin-top:12px;letter-spacing:0}
+.frost{position:absolute;inset:0;pointer-events:none;
+  background:
+   radial-gradient(60% 50% at 30% 20%,rgba(255,255,255,.55),transparent 70%),
+   radial-gradient(50% 60% at 80% 90%,rgba(206,240,250,.5),transparent 70%),
+   linear-gradient(160deg,rgba(220,244,251,.62),rgba(176,222,236,.55));
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  -webkit-mask-image:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),transparent 60%,#000 100%);
+  mask-image:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,50%),transparent 60%,#000 100%)}
+.frost::after{content:"";position:absolute;inset:0;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vault-btn{position:absolute;left:50%;bottom:16px;z-index:3;translate:-50% 0;min-height:44px;padding:10px 18px;border:0;border-radius:999px;background:#fff;color:var(--deep);font:600 15px var(--body);box-shadow:0 8px 20px -8px rgba(11,36,54,.5);cursor:pointer;transition:scale .15s ease}
+.vault-btn:hover{background:#e3f7fc}
+.vault-btn:active{scale:.97}
+@media (max-width:860px){.prompt-grid{grid-template-columns:1fr}}
+
+/* schedule: ice core */
+.sched-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sched-head p{color:var(--muted);margin:0}
+.core{list-style:none;margin:0;padding:0}
+.layer{display:grid;grid-template-columns:150px 22px 1fr;gap:0 26px}
+.layer-date{padding:22px 0;text-align:right}
+.layer-date b{display:block;font:800 22px/1.1 var(--display)}
+.layer-date span{color:var(--muted);font-size:15px}
+.layer-core{background:var(--c);position:relative}
+.layer:first-child .layer-core{border-radius:11px 11px 0 0}
+.layer:last-child .layer-core{border-radius:0 0 11px 11px}
+.layer-core::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.22) 0 1px,transparent 1px 7px)}
+.layer-items{padding:22px 0;border-bottom:1px solid var(--line)}
+.layer:last-child .layer-items{border-bottom:0}
+.ev{display:grid;grid-template-columns:96px 1fr;gap:4px 16px;padding:6px 0}
+.ev time{font-weight:600;color:var(--cyan-ink);font-variant-numeric:tabular-nums}
+.ev p{margin:0;color:var(--muted)}
+.ev h3{font:600 17px/1.35 var(--body);margin:0}
+@media (max-width:640px){.layer{grid-template-columns:14px 1fr;gap:0 16px}.layer-date{grid-column:2;text-align:left;padding:18px 0 0}.layer-core{grid-row:1/3;grid-column:1}.layer-items{grid-column:2;padding-top:8px}.ev{grid-template-columns:1fr}}
+
+.submit{margin-top:56px;display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,4vw,56px);padding:clamp(26px,3.5vw,40px);background:#fff;border-radius:22px;box-shadow:0 1px 0 var(--line),0 30px 60px -45px rgba(12,37,53,.45)}
+.submit ul{list-style:none;margin:0;padding:0}
+.submit li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--ice-2)}
+.submit li:last-child{border:0}
+.submit li svg{width:18px;height:18px;margin-top:4px}
+@media (max-width:760px){.submit{grid-template-columns:1fr}}
+
+/* prizes */
+.prizes{background:var(--deep);color:#e9fbff;position:relative;overflow:hidden}
+.prizes .lede{color:#a9d4e0}
+.prize-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,5vw,72px);align-items:end}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,18px);align-items:end;height:420px}
+.step{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.step-amt{font:900 clamp(30px,3.6vw,46px)/1 var(--display);letter-spacing:-.03em;margin-bottom:6px}
+.step-place{font-size:16px;color:#a9d4e0;margin-bottom:14px}
+.bar{height:var(--h);border-radius:14px 14px 4px 4px;overflow:hidden;display:grid;grid-template-rows:1fr 1fr;box-shadow:inset 0 0 0 1px rgba(111,227,245,.25)}
+.bar .credits{background:linear-gradient(180deg,#8eecfa,#4fc6df);color:#06283a;padding:10px 12px;font-size:15px;font-weight:600}
+.bar .cash{background:repeating-linear-gradient(135deg,#ff4d6d 0 10px,#ff6681 10px 20px);color:var(--deep);padding:10px 12px;font-size:15px;font-weight:600;display:flex;align-items:flex-end}
+.step.first .step-amt{color:#fff;text-shadow:0 0 24px rgba(111,227,245,.6)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;color:#cdeaf2;margin-top:26px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.credits-note{margin-top:22px;padding-top:20px;border-top:1px solid rgba(111,227,245,.2);color:#a9d4e0;font-size:16px}
+@media (max-width:860px){.prize-grid{grid-template-columns:1fr}.podium{height:340px}}
+
+/* sponsor */
+.sponsor{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.vraelis{position:relative;display:inline-block;font:900 clamp(44px,7vw,96px)/.9 var(--display);letter-spacing:-.04em;color:var(--ink);clip-path:inset(-.3em 0)}
+.vr-lockup{display:flex;align-items:center;gap:clamp(16px,2vw,26px)}
+.vr-logo{flex:none;width:auto;height:clamp(76px,10vw,140px);aspect-ratio:336/643;color:var(--ink)}
+.slot .vr-logo{height:34px;color:#fff;margin-right:12px}
+.slot-brand{display:flex;align-items:center}
+.vraelis small{display:block;font:500 16px var(--body);letter-spacing:0;color:var(--muted);margin-top:14px}
+.links{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.text-link,.text-link-light{position:relative;font-weight:600;color:var(--cyan-ink);text-underline-offset:4px}
+.text-link-light{color:#8fe9f8}
+.text-link::after,.text-link-light::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;margin-top:-22px}
+@media (max-width:760px){.sponsor{grid-template-columns:1fr}}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px);margin-top:36px}
+.person{padding:26px;border-radius:20px;background:#fff;box-shadow:0 1px 0 var(--line)}
+.person .role{display:inline-block;font-size:15px;font-weight:600;color:var(--pulse-ink);margin-bottom:12px}
+.person h3{margin-bottom:10px}
+.person p{color:var(--muted);font-size:16px;margin:0}
+.person.tba{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);background-image:repeating-linear-gradient(135deg,transparent 0 12px,rgba(189,213,222,.35) 12px 13px)}
+.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:800 18px var(--display);color:#fff;margin-bottom:18px}
+@media (max-width:860px){.people{grid-template-columns:1fr}}
+
+/* rules */
+.rules-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(32px,5vw,72px)}
+.rules{list-style:none;margin:0;padding:0;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-top:1px solid var(--line)}
+.rules li::before{content:counter(r);font:800 18px var(--display);color:var(--cyan-ink)}
+.privacy{font-size:15px;color:var(--muted);margin-top:22px}
+@media (max-width:860px){.rules-grid{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;font:600 19px/1.35 var(--body);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.faq details p{color:var(--muted);margin:0 0 22px;max-width:64ch}
+
+/* final cta */
+.final{background:var(--deep);color:#e9fbff;text-align:center;padding:clamp(80px,10vw,130px) 0;position:relative;overflow:hidden}
+.final h2{max-width:16ch;margin-inline:auto}
+.final p{color:#a9d4e0;margin-bottom:30px}
+.final .hero-cta{margin-top:8px}
+footer{background:var(--deep);color:#8fbccb;font-size:15px;padding:0 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;border-top:1px solid rgba(111,227,245,.15);padding-top:26px}
+footer a{color:#cdeaf2}
+footer nav{display:flex;flex-wrap:wrap;gap:0 20px}
+footer nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+footer .wrap > span a{position:relative}
+footer .wrap > span a::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;margin-top:-22px}
+
+/* ---- motion layer ---- */
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.final #sky2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.final .wrap{position:relative}
+.mark{cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#markGlint{mix-blend-mode:screen}
+.hero-meta .chip,.hero-sub,.hero-cta,.hero-status,.monitor{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero-meta .chip:nth-child(2){animation-delay:.06s}.hero-meta .chip:nth-child(3){animation-delay:.12s}.hero-meta .chip:nth-child(4){animation-delay:.18s}
+.hero-sub{animation-delay:.15s}.hero-cta{animation-delay:.25s}.hero-status{animation-delay:.35s}.monitor{animation-delay:.45s}
+@keyframes rise{to{opacity:1;transform:none}}
+.js .bar{transform:scaleY(0);transform-origin:bottom;transition:transform 1.1s cubic-bezier(.2,.9,.2,1)}
+.js .step:nth-child(1) .bar{transition-delay:.15s}.js .step:nth-child(3) .bar{transition-delay:.3s}
+.js .step-amt,.js .step-place{opacity:0;transform:translateY(10px);transition:opacity .6s ease .7s,transform .6s ease .7s}
+.js .podium.in .bar{transform:none}.js .podium.in .step-amt,.js .podium.in .step-place{opacity:1;transform:none}
+.js .layer-core{transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.js .layer-date,.js .layer-items{opacity:0;transform:translateX(-10px);transition:opacity .6s ease,transform .6s ease}
+.js .layer.in .layer-core{transform:none}.js .layer.in .layer-date,.js .layer.in .layer-items{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .person.reveal:nth-child(2){transition-delay:.1s}.js .person.reveal:nth-child(3){transition-delay:.2s}
+.person{position:relative;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.person:hover{transform:translateY(-4px) rotate(-.4deg)}
+.person::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 24px 40px -28px rgba(12,37,53,.5);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.person:hover::before{opacity:1}
+.vraelis .sheen{position:absolute;left:0;top:-.1em;width:34%;height:1.2em;overflow:hidden;pointer-events:none;transform:translateX(-100%);animation:sheenWin 6s cubic-bezier(.45,.05,.3,1) infinite;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent)}
+.vraelis .sheen span{position:absolute;left:0;top:.1em;width:294.12%;white-space:nowrap;color:#0d6f8c;transform:translateX(34%);animation:sheenTxt 6s cubic-bezier(.45,.05,.3,1) infinite}
+@keyframes sheenWin{0%,55%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@keyframes sheenTxt{0%,55%{transform:translateX(34%)}100%{transform:translateX(-102%)}}
+@media (prefers-reduced-motion:reduce){.hero-meta .chip,.hero-sub,.hero-cta,.hero-status,.monitor{opacity:1;transform:none;animation:none}.js .bar,.js .layer-core{transform:none}.js .step-amt,.js .step-place,.js .layer-date,.js .layer-items,.js .reveal{opacity:1;transform:none}.vraelis .sheen,.cta-pulse .ring,.hero-status .live::after{display:none}}
+
+/* ---- motion layer v2 ---- */
+.clock b{padding:.12em 0;clip-path:inset(0 -40px)}
+.clock b span{display:inline-block;font:inherit;color:inherit;letter-spacing:inherit;margin:0}
+.clock b span.roll{animation:roll .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes roll{0%{transform:translateY(105%);opacity:0}55%{opacity:1}100%{transform:none}}
+.core-wrap{position:relative}
+.core-line{position:absolute;top:0;bottom:0;left:185px;width:4px;border-radius:4px;background:rgba(255,255,255,.4);pointer-events:none;z-index:1}
+.core-line i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#fff,#c9f4fc);box-shadow:0 0 12px rgba(111,227,245,.9);transform-origin:top;transform:scaleY(var(--p,0))}
+.core-line span{position:absolute;inset:0;transform:translateY(calc(var(--p,0) * 100%))}
+.core-line b{position:absolute;left:50%;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(111,227,245,.35),0 0 16px rgba(111,227,245,.9)}
+@media (max-width:640px){.core-line{left:5px}}
+.frost{display:none}
+.frostc,.frostp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vault.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.step{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.step:hover{transform:translateY(-6px)}
+.podium.in .step:hover .bar{box-shadow:inset 0 0 0 1px rgba(111,227,245,.6),0 0 34px -6px rgba(111,227,245,.75);filter:brightness(1.08)}
+.person.tba{position:relative;overflow:hidden}
+.person.tba::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-100%);animation:shimmer 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes shimmer{0%,40%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.person.tba .avatar{position:relative}
+.person.tba .avatar::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:rgba(111,227,245,.28);z-index:-1;opacity:0;transform:scale(.7);animation:qring 2.4s ease-in-out infinite}
+@keyframes qring{0%,100%{opacity:0;transform:scale(.7)}50%{opacity:1;transform:none}}
+.glow{position:relative}
+.glow > :not(.spot-clip){position:relative;z-index:1}
+.spot-clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.spot{position:absolute;left:0;top:0;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;background:radial-gradient(circle,rgba(111,227,245,.26),rgba(111,227,245,0) 65%);opacity:0;transition:opacity .3s ease}
+.glow:hover .spot{opacity:1}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-160%) skewX(-20deg);transition:transform .65s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(260%) skewX(-20deg)}
+.faq details.closing summary::after{transform:rotate(45deg);margin-top:-9px}
+@media (prefers-reduced-motion:reduce){.person.tba::after,.person.tba .avatar,.clock b span.roll{animation:none}.btn::after{display:none}.step:hover{transform:none}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== motion layer v3 ===== */
+.progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;pointer-events:none}
+.progress i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,var(--cyan),#b9f3fb 60%,var(--pulse));box-shadow:0 0 12px rgba(111,227,245,.6)}
+.navlinks a{position:relative}
+.navlinks a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--cyan);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.navlinks a.on{color:#fff}.navlinks a.on::after{transform:scaleX(1)}
+
+.ridges{position:absolute;left:-4%;right:-4%;bottom:0;height:min(46%,420px);z-index:-1;pointer-events:none}
+.ridges svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.ridges .far{opacity:.9}.ridges .near{opacity:1}
+.hero .wrap{will-change:transform}
+.mark,.ridges svg,#sky{will-change:transform}
+
+.bit{position:absolute;z-index:3;right:max(4vw,calc(50% - 600px));top:clamp(300px,34vw,420px);width:92px;cursor:pointer;border:0;background:none;padding:0;color:inherit;-webkit-tap-highlight-color:transparent}
+.bit-body{animation:bob 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.bit svg{width:92px;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35)) drop-shadow(0 0 18px rgba(111,227,245,.35))}
+.bit .lid{transform-origin:50% 50%;transform-box:fill-box;animation:blink 5s infinite}
+.bit .shadow{animation:shadow 3.6s ease-in-out infinite;transform-origin:50% 50%;transform-box:fill-box}
+.bit.hop .bit-body{animation:hop .7s cubic-bezier(.3,1.6,.5,1)}
+.bit-say{position:absolute;right:78px;bottom:96px;min-width:190px;max-width:240px;padding:12px 14px;border-radius:14px 14px 4px 14px;background:#fff;color:var(--ink);font:600 15px/1.35 var(--body);box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(8px) scale(.92);transform-origin:100% 100%;transition:opacity .25s ease,transform .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none;text-align:left}
+.bit.talk .bit-say{opacity:1;transform:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes shadow{0%,100%{transform:scaleX(1);opacity:.45}50%{transform:scaleX(.7);opacity:.25}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes hop{0%{transform:translateY(0) scale(1)}25%{transform:translateY(4px) scale(1.12,.86)}55%{transform:translateY(-34px) scale(.92,1.1) rotate(-8deg)}80%{transform:translateY(0) scale(1.08,.94)}100%{transform:none}}
+@media (max-width:1000px){.bit{display:none}}
+
+.kicker{font:400 15px/1 var(--pixel);letter-spacing:.22em;text-transform:uppercase;color:var(--cyan-ink);margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:26px;height:2px;background:currentColor;transform-origin:0 50%}
+.prizes .kicker,.sparks .kicker,.final .kicker{color:var(--cyan)}
+.js .kicker.reveal{opacity:0;transform:translateX(-14px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .kicker.reveal::before{transform:scaleX(0);transition:transform .8s .2s cubic-bezier(.2,.8,.2,1)}
+.js .kicker.reveal.in{opacity:1;transform:none}.js .kicker.reveal.in::before{transform:none}
+
+.divider{display:flex;align-items:center;gap:16px;color:var(--cyan-ink);margin-block:0;padding-top:36px}
+.divider svg{flex:1 1 0;min-width:0;height:18px;overflow:visible}
+.divider path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.55}
+.divider > svg:not(.flake){transform:scaleX(0);transition:transform 1.4s cubic-bezier(.6,.1,.2,1)}
+.divider > svg:first-child{transform-origin:100% 50%}.divider > svg.r{transform-origin:0 50%}
+.divider .r path{transform:scaleX(-1);transform-origin:center;transform-box:fill-box}
+.divider .flake{width:26px;height:26px;flex:none;transform:rotate(-180deg) scale(.3);opacity:0;transition:transform 1.1s cubic-bezier(.3,1.4,.5,1) .5s,opacity .5s .5s}
+.divider .flake path{stroke-dasharray:none;stroke-dashoffset:0;opacity:1;stroke-width:2}
+.divider.in > svg:not(.flake){transform:none}.divider.in .flake{transform:none;opacity:1}
+html:not(.js) .divider > svg{transform:none;opacity:1}
+
+/* sparks wheel (pinned scroll scene) */
+.sparks{position:relative;color:#e9fbff;background:radial-gradient(90% 70% at 80% 40%,rgba(111,227,245,.10),transparent 70%),linear-gradient(180deg,var(--deep),var(--deep-2));height:calc(100vh + 6 * 55vh)}
+.sparks-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.sparks-pin::before{content:"";position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(111,227,245,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(111,227,245,.07) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(60% 60% at 60% 50%,#000,transparent);-webkit-mask-image:radial-gradient(60% 60% at 60% 50%,#000,transparent)}
+.sparks-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:40px}
+.sparks h2{color:#fff}
+.sparks .lede{color:#b8dde8}
+.glass{position:relative;margin-top:26px;padding:28px 28px 24px;background:linear-gradient(160deg,rgba(111,227,245,.12),rgba(111,227,245,.03)),linear-gradient(rgba(111,227,245,.06) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(111,227,245,.06) 1px,transparent 1px) 0 0/22px 22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);box-shadow:inset 0 0 0 1px rgba(111,227,245,.28)}
+.glass::after{content:"";position:absolute;top:0;right:0;width:48px;height:48px;background:linear-gradient(225deg,transparent 49%,rgba(111,227,245,.55) 50%,transparent 53%)}
+.glass .num{font:400 15px var(--pixel);letter-spacing:.14em;color:var(--cyan)}
+.glass h3{font-size:clamp(22px,2.2vw,28px);margin:10px 0 10px;color:#fff}
+.glass p{color:#cfeaf2;font-size:17px}
+.glass .idea{display:block;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(111,227,245,.3);color:#e9fbff;font-size:16px}
+.glass .idea b{color:var(--pulse-soft);font:400 14px var(--pixel);letter-spacing:.12em;display:block;margin-bottom:4px}
+.spark-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.spark-tab{min-height:44px;padding:10px 15px;border:0;border-radius:999px;background:rgba(111,227,245,.08);box-shadow:inset 0 0 0 1px rgba(111,227,245,.32);color:#d4eef5;font:600 15px var(--body);cursor:pointer}
+.spark-tab:hover{background:rgba(111,227,245,.18)}
+.spark-tab.on{background:var(--cyan);color:var(--deep);box-shadow:none}
+.sparks-note{font-size:15px;color:#9cc9d6;margin-top:16px}
+.wheel-box{position:relative;aspect-ratio:1;width:min(100%,520px);margin-inline:auto}
+.wheel{width:100%;height:100%;overflow:visible}
+.wheel .rot{transform:rotate(calc(var(--r,0) * 1deg));transform-origin:0 0;transition:transform .9s cubic-bezier(.25,1.2,.35,1)}
+.wheel .wedge path.bg{fill:rgba(15,51,73,.92);stroke:rgba(111,227,245,.35);stroke-width:1.2}
+.wheel .wedge.hov path.bg{fill:rgba(22,80,107,.95)}
+.wheel .wedge .hl{fill:url(#wgrad);opacity:0;transition:opacity .35s ease}
+.wheel .wedge.on .hl{opacity:1}
+.wheel .ico{transform-box:fill-box;transform-origin:center;transform:rotate(calc(var(--r,0) * -1deg));transition:transform .9s cubic-bezier(.25,1.2,.35,1)}
+.wheel .ico *{fill:none;stroke:#bfeaf4;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wheel .wedge.on .ico *{stroke:#06283a}
+.wheel .hub{fill:#0b2436;stroke:rgba(111,227,245,.5);stroke-width:1.5}
+.wheel .hub-ring{fill:none;stroke:var(--cyan);stroke-width:1.5;stroke-dasharray:4 7;animation:spin 30s linear infinite;transform-origin:0 0}
+.wheel .heart{fill:var(--pulse);animation:beat2 1.2s ease-in-out infinite;transform-origin:0 -4px;transform-box:view-box}
+.wheel .pointer{fill:var(--pulse)}
+.wheel-hits{position:absolute;inset:0;border-radius:50%;rotate:calc(var(--r,0) * 1deg);transition:rotate .9s cubic-bezier(.25,1.2,.35,1)}
+.wheel-hit{position:absolute;width:24%;aspect-ratio:1;translate:-50% -50%;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hub-label{position:absolute;left:50%;top:59%;translate:-50% -50%;font:400 14px var(--pixel);letter-spacing:.14em;color:#9cc9d6;white-space:nowrap;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat2{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(.96)}45%{transform:scale(1.1)}}
+.swap{animation:swapIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes swapIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:860px),(max-height:620px){
+  .sparks{height:auto;padding:72px 0}
+  .sparks-pin{position:relative;height:auto;display:block}
+  .sparks-grid{grid-template-columns:1fr;padding-top:0}
+  .wheel-box{width:min(100%,380px);order:-1}
+}
+.magnet{transition:translate .25s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){
+  .bit-body,.bit .lid,.bit .shadow,.wheel .hub-ring,.wheel .heart{animation:none!important}
+  .sparks{height:auto;padding:72px 0}.sparks-pin{position:relative;height:auto}
+  .js .kicker.reveal{opacity:1;letter-spacing:.22em}.js .kicker.reveal::before{transform:none}
+  .divider > svg:not(.flake){transform:none}.divider .flake{transform:none;opacity:1}
+}
+/* ===== v4: how to join, kickoff strip, local times, status, judging, sponsor pitch ===== */
+button.mark{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.hero-status{max-width:44ch;margin:20px auto 0;font-size:15px;line-height:1.55;color:#cdeaf2;text-align:center}
+.hero-status .live{position:relative;display:inline-block;vertical-align:1px;width:10px;height:10px;margin-right:9px;border-radius:50%;background:var(--pulse)}
+.hero-status .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--pulse);animation:live 1.6s ease-out infinite}
+@keyframes live{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.cta-pulse{position:relative;display:inline-flex;border-radius:999px}
+.cta-pulse .ring{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px rgba(255,77,109,.75);opacity:0;pointer-events:none;animation:ring 2.2s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.85}60%,100%{transform:scale(1.14,1.5);opacity:0}}
+@media (max-width:720px){.ridges{height:min(34%,260px);opacity:.7}.monitor-row{grid-template-columns:minmax(0,1fr)}.clock{gap:8px}.clock b,.clock i{font-size:clamp(24px,7.6vw,34px)}}
+@media (max-width:400px){.nav-free{display:none}}
+.wheel-box{overflow:hidden}
+@media (max-width:860px){.prize-grid{grid-template-columns:minmax(0,1fr)}.step-amt{font-size:clamp(24px,calc(9vw - 6px),46px)}}
+@media (max-width:349px){.brand-text{display:none}}
+
+.join{padding-bottom:clamp(40px,6vw,80px)}
+.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.step-card{display:flex;flex-direction:column;align-items:flex-start;padding:28px 26px 26px;border-radius:20px;background:#fff;box-shadow:0 1px 0 var(--line),0 30px 60px -48px rgba(12,37,53,.45)}
+.step-n{font:700 15px var(--pixel);letter-spacing:.12em;color:var(--cyan-ink);margin-bottom:14px}
+.step-card h3{margin-bottom:10px}
+.step-card p{flex:1;color:var(--muted);font-size:16px}
+.step-card .btn{margin-top:6px}
+.js .step-card.reveal:nth-child(2){transition-delay:.1s}.js .step-card.reveal:nth-child(3){transition-delay:.2s}
+.kickoff{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:20px;padding:20px 24px;border-radius:18px;background:var(--deep);color:#d7f2f9}
+.kickoff svg{width:52px;height:26px;margin-top:2px}
+.kickoff p{margin:0;font-size:16px}
+.kickoff strong{color:#fff}
+.lt{display:block;margin-top:4px;font-size:15px;color:var(--cyan-ink)}
+.lt[hidden]{display:none}
+.kickoff .lt{color:#8fe9f8}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+
+.criteria{margin-top:clamp(40px,5vw,64px);padding-top:28px;border-top:1px solid rgba(111,227,245,.2)}
+.criteria h3{color:#fff;margin-bottom:16px}
+.criteria ol{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.criteria li{padding:16px 18px;border-radius:16px;background:rgba(111,227,245,.08);box-shadow:inset 0 0 0 1px rgba(111,227,245,.22);color:#e9fbff;font-weight:600}
+.criteria li span{display:block;margin-bottom:6px;font:400 15px var(--pixel);letter-spacing:.12em;color:var(--cyan)}
+.criteria p{margin:0;color:#a9d4e0;font-size:16px}
+@media (max-width:760px){.criteria ol{grid-template-columns:1fr 1fr}}
+
+.pitch{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3.5vw,40px);border-radius:22px;background:#fff;box-shadow:0 1px 0 var(--line),0 30px 60px -45px rgba(12,37,53,.45)}
+.pitch-h{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.pitch-lede{color:var(--muted);font-size:18px;margin-bottom:6px}
+.pitch-list{margin:14px 0 4px;display:grid;gap:0}
+.pitch-list div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 16px;padding:12px 0;border-top:1px solid var(--ice-2)}
+.pitch-list dt{font-weight:600}
+.pitch-list dd{margin:0;color:var(--muted)}
+.slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.slots li:first-child{grid-column:1/-1}
+.slot{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:118px;padding:18px;border-radius:16px;text-decoration:none}
+.slot span{margin-bottom:6px;font:400 14px var(--pixel);letter-spacing:.12em;color:var(--cyan-ink)}
+.slot b{font:800 clamp(18px,1.8vw,22px)/1.15 var(--display)}
+.slot.title{background:var(--deep);color:#fff}
+.slot.title span{color:var(--cyan)}
+.slot.open{background:var(--ice);color:var(--muted);outline:1.5px dashed #8fb1bf;outline-offset:-7px}
+.slot.open:hover{background:#dcedf3}
+.final-note{margin:22px 0 0!important;font-size:16px}
+@media (max-width:860px){.pitch{grid-template-columns:1fr}.pitch-list div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.vraelis .sheen,.cta-pulse .ring,.hero-status .live::after{display:none}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="FROSTBYTE home">
+      <svg viewBox="0 0 10 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff4d6d" d="M1 0h3v1h2V0h3v1h1v3H9v1H8v1H7v1H6v1H4V7H3V6H2V5H1V4H0V1h1z"/></svg>
+      <span class="brand-text">FROSTBYTE</span>
+    </a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#join">Join</a><a href="#prompt">Prompt</a><a href="#schedule">Schedule</a><a href="#prizes">Prizes</a><a href="#sponsor">Sponsors</a><a href="#people">Team</a><a href="#faq">FAQ</a><a href="https://discord.gg/Ff3ccmNk2s" target="_blank" rel="noopener">Discord</a>
+    </nav>
+    <a class="btn btn-pulse" href="https://docs.google.com/forms/d/e/1FAIpQLSdxoZJynf__wgqtnYIQlvPkkjw6E1CndErqss_q6dxOL3mvlw/viewform" target="_blank" rel="noopener">Register<span class="nav-free"> free</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="b1" x="3" y="5" width="18" height="2" rx="1" fill="currentColor"/><rect class="b2" x="3" y="11" width="18" height="2" rx="1" fill="currentColor"/><rect class="b3" x="3" y="17" width="18" height="2" rx="1" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <a class="menu-link" href="#join">How to join</a>
+  <a class="menu-link" href="#prompt">The prompt</a>
+  <a class="menu-link" href="#sparks">Sparks</a>
+  <a class="menu-link" href="#schedule">Schedule</a>
+  <a class="menu-link" href="#prizes">Prizes and judging</a>
+  <a class="menu-link" href="#sponsor">Sponsors</a>
+  <a class="menu-link" href="#people">Team</a>
+  <a class="menu-link" href="#rules">Rules</a>
+  <a class="menu-link" href="#faq">FAQ</a>
+  <div class="menu-cta"><a class="btn btn-pulse" href="https://docs.google.com/forms/d/e/1FAIpQLSdxoZJynf__wgqtnYIQlvPkkjw6E1CndErqss_q6dxOL3mvlw/viewform" target="_blank" rel="noopener">Register free</a><a class="btn btn-ghost" href="https://frost-byte.devpost.com" target="_blank" rel="noopener">Devpost</a><a class="btn btn-ghost" href="https://discord.gg/Ff3ccmNk2s" target="_blank" rel="noopener">Discord</a></div>
+</nav>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="ridges" aria-hidden="true">
+    <svg class="far" viewBox="0 0 1440 400" preserveAspectRatio="none"><defs><linearGradient id="rgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7f9c" stop-opacity=".35"/><stop offset="1" stop-color="#0f3349" stop-opacity="0"/></linearGradient></defs><path fill="url(#rgf)" d="M0 260 L90 190 L160 230 L250 120 L330 200 L420 150 L500 210 L600 90 L690 180 L770 140 L860 220 L960 110 L1050 190 L1130 150 L1220 230 L1310 140 L1440 210 V400 H0Z"/><path fill="none" stroke="#6fe3f5" stroke-opacity=".22" stroke-width="1.5" d="M0 260 L90 190 L160 230 L250 120 L330 200 L420 150 L500 210 L600 90 L690 180 L770 140 L860 220 L960 110 L1050 190 L1130 150 L1220 230 L1310 140 L1440 210"/></svg>
+    <svg class="near" viewBox="0 0 1440 400" preserveAspectRatio="none"><defs><linearGradient id="rgn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16506b" stop-opacity=".55"/><stop offset=".7" stop-color="#0b2436" stop-opacity=".95"/><stop offset="1" stop-color="#0b2436"/></linearGradient></defs><path fill="url(#rgn)" d="M0 330 L120 270 L210 300 L320 230 L430 290 L540 250 L650 310 L760 240 L880 300 L990 260 L1100 320 L1210 250 L1330 300 L1440 270 V400 H0Z"/><path fill="none" stroke="#bff3fb" stroke-opacity=".18" stroke-width="1.5" d="M0 330 L120 270 L210 300 L320 230 L430 290 L540 250 L650 310 L760 240 L880 300 L990 260 L1100 320 L1210 250 L1330 300 L1440 270"/></svg>
+  </div>
+  <button class="bit" id="bit" type="button" aria-label="Byte the ice cube. Tap for a tip.">
+    <span class="bit-say" id="bitSay" role="status"></span>
+    <span class="bit-body" style="display:block">
+    <svg viewBox="0 0 100 110" aria-hidden="true">
+      <defs><linearGradient id="bitg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7fbff"/><stop offset=".55" stop-color="#9ee9f6"/><stop offset="1" stop-color="#4fc6df"/></linearGradient></defs>
+      <ellipse class="shadow" cx="50" cy="104" rx="30" ry="5" fill="#000"/>
+      <rect x="12" y="14" width="76" height="76" rx="18" fill="url(#bitg)" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/>
+      <path d="M22 26 q8 -6 18 -4" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+      <path d="M70 80 l6 -6 M64 84 l10 -10" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      <g id="bitEyes"><g class="lid"><ellipse cx="38" cy="50" rx="6.5" ry="8" fill="#0b2436"/><ellipse cx="62" cy="50" rx="6.5" ry="8" fill="#0b2436"/></g><circle cx="40" cy="47" r="2.2" fill="#fff"/><circle cx="64" cy="47" r="2.2" fill="#fff"/></g>
+      <path d="M43 64 q7 6 14 0" stroke="#0b2436" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <circle cx="27" cy="62" r="4.5" fill="#ff4d6d" opacity=".45"/><circle cx="73" cy="62" r="4.5" fill="#ff4d6d" opacity=".45"/>
+      <path d="M46 0h3v2h2V0h3v2h2v4h-2v2h-2v2h-2v2h-2v-2h-2V8h-2V6h-2V2h2z" fill="#ff4d6d" shape-rendering="crispEdges" transform="translate(0 0)"/>
+    </svg></span>
+  </button>
+  <div class="wrap">
+    <div class="hero-meta">
+      <span class="chip">Jan 2–16, 2027</span>
+      <span class="chip">Free &amp; online</span>
+      <span class="chip">Grades 6–12, worldwide</span>
+      <span class="chip red">$1,000+ in prizes</span>
+    </div>
+    <h1 id="h1" class="sr">FROSTBYTE 2027, a free healthcare AI hackathon for students in grades 6–12</h1>
+    <button class="mark" id="mark" type="button" aria-label="Replay the frost animation on the FROSTBYTE logo">
+      <canvas id="markFill"></canvas>
+      <canvas id="markFrost"></canvas>
+      <canvas id="markGlint"></canvas>
+    </button>
+    <p class="hero-sub">A two-week healthcare AI hackathon for middle and high school students. Spend winter break building AI that helps patients, caregivers and clinicians.</p>
+    <div class="hero-cta">
+      <span class="cta-pulse magnet"><a class="btn btn-pulse" href="https://docs.google.com/forms/d/e/1FAIpQLSdxoZJynf__wgqtnYIQlvPkkjw6E1CndErqss_q6dxOL3mvlw/viewform" target="_blank" rel="noopener">Register free</a><span class="ring" aria-hidden="true"></span></span>
+      <a class="btn btn-ghost magnet" href="https://discord.gg/Ff3ccmNk2s" target="_blank" rel="noopener">Join the Discord</a>
+    </div>
+    <p class="hero-status"><span class="live" aria-hidden="true"></span>Registration is open. Every teammate also joins on <a class="text-link-light" href="https://frost-byte.devpost.com" target="_blank" rel="noopener">Devpost</a>.</p>
+
+    <div class="monitor">
+      <div class="monitor-row">
+        <div>
+          <div class="clock-label" id="clockLabel">Kickoff in</div>
+          <div class="clock" id="clock" role="timer" aria-live="off">
+            <div><b id="cd-d">--</b><span>days</span></div><i>:</i>
+            <div><b id="cd-h">--</b><span>hrs</span></div><i>:</i>
+            <div><b id="cd-m">--</b><span>min</span></div><i>:</i>
+            <div><b id="cd-s">--</b><span>sec</span></div>
+          </div>
+          <div class="local" id="localTime">Jan 2, 9:00 AM Pacific</div>
+        </div>
+        <div class="ecg-wrap" aria-hidden="true"><canvas id="ecg"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="icicles" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="icg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2436"/><stop offset=".55" stop-color="#16506b"/><stop offset="1" stop-color="#8fdcec"/></linearGradient></defs><path fill="url(#icg)" d="M0 0L9 10L22 4L30 14L36 1L42 6L50 0L64 7L84 1L100 44L124 4L135 6L150 1L161 3L172 4L193 7L212 2L219 30L226 4L235 22L244 2L256 30L270 1L277 44L288 2L307 22L322 2L337 6L356 2L367 22L374 0L393 30L408 2L429 14L448 3L455 5L462 0L469 44L476 3L488 44L498 0L511 3L524 1L535 10L546 3L553 10L560 1L574 58L586 2L603 22L626 1L633 10L644 4L653 4L662 2L680 4L696 4L710 44L730 4L741 22L756 3L763 4L770 0L781 3L792 4L798 14L806 1L826 5L840 4L853 6L862 3L873 4L888 2L910 14L928 4L935 10L942 1L964 30L982 2L1002 5L1022 1L1034 7L1044 2L1066 10L1084 1L1094 58L1102 1L1116 22L1136 0L1147 8L1158 2L1174 58L1184 2L1190 6L1198 1L1212 30L1224 0L1235 8L1250 0L1261 58L1276 1L1287 58L1302 3L1313 22L1328 1L1338 7L1346 1L1363 58L1380 2L1387 30L1398 0L1415 44L1432 1L1441 5L1440 4L1440 0Z"/></svg>
+<section class="facts" aria-label="Key facts">
+  <div class="wrap facts-grid reveal">
+    <div class="fact"><strong>2 weeks</strong><span>Kickoff Jan 2, submit by Jan 16</span></div>
+    <div class="fact"><strong>Grades 6–12</strong><span>Anywhere in the world, teams of 1–4</span></div>
+    <div class="fact"><strong>$1,000+</strong><span>Prize pool, and growing</span></div>
+    <div class="fact"><strong>$0</strong><span>Free, online, beginners welcome</span></div>
+  </div>
+</section>
+
+<section class="block join" id="join" aria-labelledby="join-h">
+  <div class="wrap">
+    <p class="kicker reveal">01 / How to join</p>
+    <h2 id="join-h">Join in three steps</h2>
+    <ol class="steps">
+      <li class="step-card reveal">
+        <span class="step-n" aria-hidden="true">01</span>
+        <h3>Register on the form</h3>
+        <p>Every teammate fills out the free registration form. Students under 18 need a parent or guardian's permission, which you confirm on the form.</p>
+        <a class="btn btn-pulse" href="https://docs.google.com/forms/d/e/1FAIpQLSdxoZJynf__wgqtnYIQlvPkkjw6E1CndErqss_q6dxOL3mvlw/viewform" target="_blank" rel="noopener">Register free</a>
+      </li>
+      <li class="step-card reveal">
+        <span class="step-n" aria-hidden="true">02</span>
+        <h3>Join FROSTBYTE on Devpost</h3>
+        <p>Every teammate also registers on Devpost. That's where your team submits its project, by Jan 16 at 11:45 PM Pacific.</p>
+        <a class="btn btn-ink" href="https://frost-byte.devpost.com" target="_blank" rel="noopener">Open Devpost</a>
+      </li>
+      <li class="step-card reveal">
+        <span class="step-n" aria-hidden="true">03</span>
+        <h3>Find your team (optional)</h3>
+        <p>Build solo or in a team of up to four. Find teammates in #team-up and get help in #help on the Discord.</p>
+        <a class="btn btn-line" href="https://discord.gg/Ff3ccmNk2s" target="_blank" rel="noopener">Join the Discord</a>
+      </li>
+    </ol>
+    <div class="kickoff reveal">
+      <svg viewBox="0 0 52 26" aria-hidden="true"><path d="M1 15h12l3-6 4 14 5-21 4 13h22" fill="none" stroke="#ff4d6d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p><strong>Kickoff is Saturday, Jan 2 at 9:00 AM Pacific on Zoom.</strong> We email the Zoom link and the mystery prompt to every registered participant and post them in Discord. Coding starts at 10:00 AM Pacific.<span class="lt" data-t="2027-01-02T17:00:00Z" data-prefix="Kickoff in your time zone: " hidden></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="prompt" aria-labelledby="prompt-h">
+  <div class="wrap prompt-grid">
+    <div>
+      <p class="kicker reveal">02 / The prompt</p>
+      <h2 id="prompt-h">One category. One mystery prompt.</h2>
+      <p class="lede">Everyone builds for healthcare. The exact challenge stays frozen until the opening ceremony, so every team starts from the same line at the same moment.</p>
+      <dl class="kv">
+        <dt>Category</dt><dd>Healthcare, with AI at the core of your build</dd>
+        <dt>Reveal</dt><dd>Jan 2, 9:00 AM Pacific, live on Zoom. We email the Zoom link and the prompt to every registered participant and post them in Discord.</dd>
+        <dt>Get ready</dt><dd>Pick teammates, practice one AI API call using made-up sample data (never real patient info), and read up on a health problem you care about.</dd>
+      </dl>
+    </div>
+    <div class="vault reveal" id="vault" role="group" aria-label="Prompt preview, hidden until kickoff">
+      <div class="vault-inner">
+        <div class="vault-title">PROMPT.EXE</div>
+        <div class="vault-text">Nice try. It's still frozen.<small>The prompt thaws Jan 2 at 9:00 AM Pacific. Be on the Zoom.</small></div>
+      </div>
+      <div class="frost" id="frost"></div>
+      <button class="vault-btn" type="button">Wipe the frost</button>
+    </div>
+  </div>
+</section>
+
+<section class="sparks" id="sparks" aria-labelledby="sparks-h">
+  <div class="sparks-pin">
+    <div class="wrap sparks-grid">
+      <div>
+        <p class="kicker reveal">03 / Sparks</p>
+        <h2 id="sparks-h">Where could your AI help?</h2>
+        <p class="lede">Six corners of healthcare to warm up on before the prompt drops. Pick an area here or on the wheel, or just keep scrolling.</p>
+        <div class="glass" id="sparkCard" aria-live="polite">
+          <div class="swap" id="sparkInner"></div>
+        </div>
+        <div class="spark-tabs" id="sparkTabs" role="group" aria-label="Choose a spark area"></div>
+        <p class="sparks-note">These are not tracks. Every team builds for the one mystery prompt and is judged together.</p>
+      </div>
+      <div class="wheel-box"><svg class="wheel" id="wheel" viewBox="-210 -210 420 420" aria-hidden="true" focusable="false"></svg><div class="wheel-hits" id="wheelHits" aria-hidden="true"></div><span class="hub-label" aria-hidden="true">SPARKS</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="schedule" aria-labelledby="sched-h" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal">04 / Schedule</p>
+    <div class="sched-head">
+      <h2 id="sched-h" style="margin:0">Schedule</h2>
+      <p>All times are Pacific (PT). In another time zone? Your local time appears under the key times.</p>
+    </div>
+    <ol class="core">
+      <li class="layer" style="--c:#0f3349">
+        <div class="layer-date"><b>Jan 2</b><span>Kickoff</span></div>
+        <div class="layer-core" aria-hidden="true"></div>
+        <div class="layer-items">
+          <div class="ev"><time datetime="2027-01-02T09:00-08:00">9:00 AM</time><div><h3>Opening ceremony and prompt reveal</h3><p>Live on Zoom: rules, judges and the mystery healthcare prompt. We email the Zoom link to everyone who registered and post it in Discord.</p><span class="lt" data-t="2027-01-02T17:00:00Z" hidden></span></div></div>
+          <div class="ev"><time datetime="2027-01-02T10:00-08:00">10:00 AM</time><div><h3>Teams may begin coding</h3><p>The clock starts. Form teams of up to four or build solo.</p><span class="lt" data-t="2027-01-02T18:00:00Z" hidden></span></div></div>
+          <div class="ev"><time>Anytime</time><div><h3>Find teammates</h3><p>Post in the Discord #team-up channel to find a team.</p></div></div>
+        </div>
+      </li>
+      <li class="layer" style="--c:#1f6f8b">
+        <div class="layer-date"><b>Jan 3–15</b><span>Build weeks</span></div>
+        <div class="layer-core" aria-hidden="true"></div>
+        <div class="layer-items">
+          <div class="ev"><time>All week</time><div><h3>Build on your own schedule</h3><p>Ask questions in Discord #help anytime.</p></div></div>
+          <div class="ev"><time datetime="2027-01-06">Jan 6</time><div><h3>Project check-in</h3><p>Share your progress and get quick feedback before the final stretch.</p></div></div>
+        </div>
+      </li>
+      <li class="layer" style="--c:#ff4d6d">
+        <div class="layer-date"><b>Jan 16</b><span>Ship it</span></div>
+        <div class="layer-core" aria-hidden="true"></div>
+        <div class="layer-items">
+          <div class="ev"><time datetime="2027-01-16T23:45-08:00">11:45 PM</time><div><h3>Submissions close on Devpost</h3><p>Submit your demo video, code link, short description and a list of every AI tool and dataset you used.</p><span class="lt" data-t="2027-01-17T07:45:00Z" hidden></span></div></div>
+        </div>
+      </li>
+      <li class="layer" style="--c:#8fdcec">
+        <div class="layer-date"><b>Jan 17+</b><span>Judging</span></div>
+        <div class="layer-core" aria-hidden="true"></div>
+        <div class="layer-items">
+          <div class="ev"><time datetime="2027-01-17">Jan 17</time><div><h3>Judging begins</h3><p>Our judges review every project online.</p></div></div>
+          <div class="ev"><time datetime="2027-01-24">Jan 24</time><div><h3>Winners announced</h3><p>Results emailed to participants and posted in Discord #announcements.</p></div></div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="submit reveal" id="submit">
+      <div>
+        <h3 style="font-size:26px;margin-bottom:12px">How to submit</h3>
+        <p style="color:var(--muted)">Submit by January 16, 2027, at 11:45 PM Pacific on Devpost. One teammate submits for the whole team and adds the others as teammates.<span class="lt" data-t="2027-01-17T07:45:00Z" data-prefix="Deadline in your time zone: " hidden></span></p>
+        <a class="btn btn-ink" href="https://frost-byte.devpost.com" target="_blank" rel="noopener" style="margin-top:8px">Open Devpost</a>
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#0a7891" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A demo video, 3 minutes or less, on YouTube or Vimeo</span></li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#0a7891" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A link to your code, for example on GitHub</span></li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#0a7891" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A short description of the problem, who it helps and how it works</span></li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#0a7891" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every AI tool, model and dataset you used</span></li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#0a7891" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Only made-up or public data. Never use real patient data.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block prizes" id="prizes" aria-labelledby="prizes-h">
+  <div class="wrap prize-grid">
+    <div>
+      <p class="kicker reveal">05 / Prizes</p>
+      <h2 id="prizes-h">$1,000 in prizes, and growing</h2>
+      <p class="lede">The top three teams each win one prize, shared among teammates. Every prize is half cash, half Vraelis credits. On top of that, every member of the three winning teams gets 1 year of YouLearn Pro ($144 value each). More sponsors are joining, so check back.</p>
+      <div class="legend"><span><i style="background:#ff4d6d"></i>Cash</span><span><i style="background:#6fe3f5"></i>Vraelis credits</span></div>
+      <p class="credits-note">Vraelis credits pay for Vraelis's tools, which test how your AI project behaves in different situations, find where it breaks, and check it's ready before real people use it.</p>
+    </div>
+    <div class="podium" role="list">
+      <div class="step" role="listitem"><div class="step-amt">$300</div><div class="step-place">2nd place</div><div class="bar" style="--h:60%"><div class="credits">$150 credits</div><div class="cash">$150 cash</div></div></div>
+      <div class="step first" role="listitem"><div class="step-amt">$500</div><div class="step-place">1st place</div><div class="bar" style="--h:82%"><div class="credits">$250 credits</div><div class="cash">$250 cash</div></div></div>
+      <div class="step" role="listitem"><div class="step-amt">$200</div><div class="step-place">3rd place</div><div class="bar" style="--h:44%"><div class="credits">$100 credits</div><div class="cash">$100 cash</div></div></div>
+    </div>
+  </div>
+  <div class="wrap criteria reveal">
+    <h3>How projects are judged</h3>
+    <ol>
+      <li><span>01</span>Health impact</li>
+      <li><span>02</span>Technical execution</li>
+      <li><span>03</span>Creativity</li>
+      <li><span>04</span>Presentation</li>
+    </ol>
+    <p>The judging panel is announced before kickoff. Judging begins Jan 17, and winners are announced Jan 24.</p>
+  </div>
+</section>
+
+<section class="block" id="sponsor" aria-labelledby="sponsor-h">
+  <div class="wrap">
+    <div class="sponsor reveal">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="vr-mark" viewBox="0 0 336 643"><path fill="currentColor" d="M163.7 638.6L163.4 638.9L160.5 635.2L157.5 631.5L135.5 605.5L113.5 579.5L79.5 539L45.6 498.5L26.7 476.3L7.9 454L6.9 453.5L6 452.9L6 452L6 451.1L31.8 463.6L57.5 476.2L89.5 491.7L121.5 507.1L125.8 520.8L130.1 534.5L146.1 583.5L162.1 632.5L163.1 635.4L164 638.3L163.7 638.6ZM175.3 637L174 638.4L174 637.8L174 637.2L188.1 595.4L202.2 553.5L209.9 530.5L217.5 507.5L274 479.4L330.5 451.3L330.8 451.6L331.2 451.9L320.3 464.7L309.4 477.5L277.5 515.5L245.6 553.5L238 562.5L230.4 571.5L216.9 587.5L203.5 603.5L190.1 619.5L176.7 635.5L175.3 637ZM168.6 610L168.4 610L151.3 555.2L134.1 500.5L132 493.4L130 486.3L130 485.5L130 484.6L149.4 504.6L168.8 524.5L174 519.5L179.1 514.5L194.8 497.8L210.4 481.1L210.7 481.4L211 481.7L201.9 509.6L192.9 537.5L180.9 573.8L168.9 610L168.6 610ZM169 507L168.2 507L145.8 483.5L123.5 460L123.2 457.9L122.8 455.9L129.7 448.3L136.5 440.6L161.8 413.3L187.1 386L188 386L188.9 386L190 391.8L191.2 397.5L198 426L204.8 454.5L206 459.8L207.2 465L205.9 466.8L204.5 468.5L187.1 487.7L169.8 507L169 507ZM119.8 491.5L119.5 491.8L92.5 478.8L65.5 465.8L35 451L4.5 436.2L4.3 322.4L4.2 208.5L10.2 221L16.2 233.5L27.7 259.5L39.2 285.5L53.2 319L67.2 352.5L80.7 386.5L94.2 420.5L101.5 440L108.8 459.5L114.5 475.3L120.2 491.2L119.8 491.5ZM226.2 487.9L224.9 488L224.5 486.8L224.2 485.5L217 453.5L209.9 421.5L206.6 407.3L203.3 393.1L205.2 394.4L207.2 395.8L233.3 418.1L259.5 440.4L270.9 450.4L282.3 460.4L254.9 474.1L227.5 487.9L226.2 487.9ZM294.2 454L293.5 453.9L289 449.9L284.5 445.8L257 422.2L229.5 398.5L217.6 388.5L205.7 378.5L203.4 376.5L201 374.5L225.6 345L250.3 315.5L266.5 295.5L282.6 275.5L297.6 255.5L312.6 235.5L321.9 222.8L331.2 210L331.6 210L332 210L332 322.9L332 435.7L313.4 444.9L294.8 454L294.2 454ZM118.4 438.9L118.1 439.3L117.1 436.9L116.2 434.5L105.2 407L94.2 379.5L79.2 343.5L64.2 307.5L55 286.5L45.8 265.5L37.3 247.2L28.9 228.8L29.2 228.4L29.6 228L52.1 247.6L74.5 267.2L95.5 287L116.5 306.8L139.5 330.2L162.4 353.5L171.4 362.7L180.3 371.9L162.8 390.7L145.3 409.5L132 424L118.7 438.5L118.4 438.9ZM191.1 362L190.5 362L158 329.5L125.5 296.9L103.2 275.7L81 254.5L81 253.8L81 253.2L107.7 229.3L134.4 205.5L151.4 190.2L168.3 174.9L169.6 175.2L170.8 175.5L210.5 213L250.2 250.5L258.8 258.6L267.4 266.6L266.8 268.1L266.2 269.5L236.9 306L207.5 342.6L199.6 352.3L191.6 362L191.1 362ZM275.7 255L275.5 254.9L260.3 240.2L245.1 225.5L241 211L236.9 196.5L227.4 164.5L217.8 132.5L217.4 130.8L216.9 129L217.4 129L218 129L231.3 136.9L244.5 144.7L275.5 162.5L306.5 180.3L316 185.7L325.5 191.1L326.5 192.1L327.4 193L315.9 204.8L304.3 216.5L296.9 226.5L289.6 236.5L282.8 245.8L275.9 255L275.7 255ZM69.7 243.8L68.5 244L45.4 224.8L22.4 205.5L15.2 199.3L8 193.1L13.8 189.7L19.5 186.3L55.5 166L91.5 145.6L105.9 137.3L120.2 128.9L120.7 129.4L121.1 129.8L117.1 142.7L113.1 155.5L105.5 180.5L97.9 205.5L94.9 215.1L91.9 224.8L81.4 234.1L70.9 243.5L69.7 243.8ZM224.6 206.7L224.4 206.9L196.9 181L169.5 155L168.9 155.2L168.2 155.5L147.9 174.1L127.5 192.7L120.8 198.9L114.2 205L113.7 205L113.1 205L114.5 200.8L115.9 196.5L124.5 169L133.1 141.5L150.7 88L168.3 34.5L169 33.7L169.8 32.8L173.4 43.7L177.1 54.5L188.4 89.5L199.8 124.5L207.9 150.5L215.9 176.5L220.4 191.5L224.9 206.5L224.6 206.7ZM10.2 176.8L8 178.2L8 177.5L8 176.8L16.8 166.7L25.5 156.7L54.8 123.7L84.1 90.8L101.7 71.2L119.4 51.5L139.6 29.5L159.7 7.5L161.9 5.6L164 3.7L164 4.4L164 5.1L155.1 30.8L146.2 56.5L140.2 73.5L134.2 90.5L130.6 100.4L127.1 110.2L126.8 110.5L126.5 110.8L99.5 126L72.5 141.2L56.5 150.3L40.5 159.3L26.5 167.3L12.5 175.3L10.2 176.8ZM328.8 178L328.5 178L319 172.4L309.5 166.8L279 149.3L248.5 131.7L230.1 121.1L211.6 110.5L206.2 95.5L200.8 80.5L187.9 42.6L175 4.7L175.3 4.3L175.7 3.9L188.7 18.2L201.6 32.5L222.1 55.5L242.5 78.6L260 98.5L277.5 118.3L289.5 132L301.5 145.6L314 160L326.5 174.4L327.8 176.2L329.1 178L328.8 178Z"/></symbol></svg>
+      <div class="vr-lockup"><svg class="vr-logo" role="img" aria-label="Vraelis logo"><use href="#vr-mark"/></svg><div class="vraelis" aria-hidden="true">Vraelis<span class="sheen"><span>Vraelis</span></span><small>Title sponsor</small></div></div>
+      <div>
+        <p class="kicker reveal">06 / Sponsors</p>
+        <h2 id="sponsor-h" style="font-size:clamp(26px,3vw,38px)">Powered by Vraelis</h2>
+        <p class="lede">Vraelis builds software that shows how AI systems behave in the real world: where they work, where they break, and when they're ready to trust. Every healthcare AI project has to answer that question, which is why Vraelis is backing young builders at FROSTBYTE.</p>
+        <div class="links">
+          <a class="btn btn-ink" href="https://vraelis.com/" target="_blank" rel="noopener">Visit vraelis.com</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/company/vraelis" target="_blank" rel="noopener">Vraelis on LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" id="youlearn" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:40px 0;padding:28px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.03)"><a href="https://www.youlearn.ai" target="_blank" rel="noopener" aria-label="YouLearn"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAAJQUlEQVR42u2dXUhUWxvH99fMOE4qmaEThKVBpkFk0VEiE4tOJFTYRfRBBflCh24MChKEPqwugroRgi6CPsDezC4iKDxvKYNTpoghQqCJFKcpTR3UQp2996z1Xjzv2a95cpzZ8+E0/X8XQcO417D+61lrPWs9+3kEAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIVMS4+BGiSP9yzjnn0WuFmhAEIXqtQODvelySJEEQ/H7/zM9lWRYEgTEWERkkSZIkye/3z3wafcgYY4xB4Kggy7Khq6Io6enpVqt1cnLS6/XOlCEcAWj0GE9ITU1NSUlhjI2NjU1NTRk/I1IjCQJ/NyFzzlNTUysqKsrLywsKCjIzM0lgj8fT1dX18OHDpqamWePA3ADasGHDgQMHiouLs7OzU1NTGWNer7evr+/58+f/fvDg419/hT+SwGx1BUE4fvz4wMAAnxu3271161bDEENVVxCEVatWNTQ06Lo+VxNer7e2ttZut5trBfxYXbvdXl9fT12sqqqqqpqm6X+jaZrP59M0jXPOGDt79qwhWEjq7t69e2RkhHOu6zo9cGYTqqr6fD76De3t7bm5udA4Mlsqm83W1NTEOadO988NCc85r62tDV5j+lpFRQXtqnw+X4AmdF2fnp7mnL9//37lypXQONxdlSAIN2/e5JxPTU35g4CMj3N+6NChYDQmeQoKCr59+0ZDJJhWSOOOjo6kpCRJkoxFBISs7o4dO+a1qlmQlQ8PD2dmZhpuVWCPyOVyhdoKaVxdXR3qcgD+3/WiKLa2ttK66w8FMuJLly6RQxV4DO3atctEE7qu0zBaunTpzJ0gCMEfLSwspD2OP0Q0TWOM9ff32+12Oo0K0MqjR48YYyGZr7Hkc84rKysDD6Ofr/NjJvC2bdvMObXkpObm5q5fv55z/sNZWhRFxpjD4di0aZMoiuamWc75zp07Z56NQOBgO472PqafQMMiLy9vrvmTPszJyXE6nYwxE3MszQ35+fmKoph7wq8ucFZWVpjLGz0hgIftdDrp6NG0j56WluZwOBJqfYxZSxaLJdpPCH/tlGU5wVxh+PVzHqZC4LjruPCbSDwHCRac6D4qugACAwicKCReaAcEhgUDCAwnGAIDCAwgMIDAAALDD0bvQ2AAgQEExkIAgWPd9YjogAVDYAHH0b+ewHByElzg6elpdHdiCkyT3szkGyABBf706dNPMVFjk2WSvr6+n2ILg01WyNDLQt3d3YyxqL5eHRHjgwWb7LKenp6BgYH4T1gECzYjsCzLPp+vpaUl/t++hQWb5/79+0I0k2BExPhgwYK5N7hFUXS7W9+8eUOZI2HBiWbBkiRpmn716lWkOElMgf1+vyRJjY2NHR0dFoslGkaM09AFXoNFUdR1vaqqitSNuB6YGxZYYL/fL8tyW1vblStXLBaLrutxqB82WUKYhx6yLJ8/f/7p06c2my1UjbHJineBKYcs5/zgwYOdnZ1Wq1XTNFhwQl34c85FURwfHy8vL+/s7CQ7xv4ooSI6GGOSJH358mX79u2PHz+2Wq3/rNwAfu6QHdJ4fHx87969586d45yT77TgMmMNjqTGlEDw4sWLJSUlLpfLYrFYLBZK075QtTKwBkfYXOgqoq2trbS0dP/+/W63W5Zlq9WqKIooipTrl3LUxv81lCRJ8t/ESca8uPgRdMglCEJDQ8OWLVtKS0vr6up6e3tp3rZarcnJybIsL1q0KG7zJSuKQg6CkZ+Y5icapgv42+IlMTJZJ+UbdrlcLpfLarWuXr06Pz+/oKDA6XQ6nc7u7u54WyPJaklOi8WSnZ2dlZWVlJQ0MTHh8Xg8Hg85+qaLAwmJmv8/1CvF/5UM+P13znngWh8Bkr5zzgcHB9PT04NciY1JeN26ddeuXXv79u3U1JRRs2dsbKy1tfXUqVMZGRlGznuI+4MlTVEUkjxAB5HARUVFtEGLgcCkbkpKSl1dnVGhh1qnEj7GJx8/fqz8V6WRkhrKmk8qn5OTQzZkQmND4MWLF88rsNFcV1cX55wKS5CuMx9INaBI5lu3btHOCxqb922Sk5M/fPgQbYFJpGXLlvX393POp6enAzdnyHzv3j1UdQlX4+bmZhNVV0KaomnhePHiBakbUuWeM2fOxFhjKcFKM7169SqqO22q6HDs2LGysjJVVYNPY68oiq7rFy5cyM3NpVM8CGzmiPHZs2fhmEjgBZIOXpKSkk6fPj1X/ZcAf8sYs9vtVVVVdN0Cgc0cfHZ2dvb29pqOvg5s+pIkcc6Li4vz8vJMWCH9+Z49exwOB0UhQmAz0dd37twhc4nSMl9WVkY7Z3MFoJYvX15YWBizQpgJ9QI4GfHt27e9Xi+dHUZ2iqYHrl271rRHS8NizZo1MbvVSDSBJUn6/PlzXV1dNKKvaVZIS0sL8zlUIRFrsHmNr1+/PjAwYLFYojFRh1+dKZbXYlLipVARRXFiYuKPP06IokinSPF2YTw0NASBhTCDc//88z+XL182EZwb/B2DaTearsViY8eJmWWHgnNramoePHhgs9mCD9yMqgXTHvDdu3c9PT00u0DgsIJzJUk6cuTIkydP4iRwkwSur69XVVWWZQgcgWAgVVX37dt39+7d4AM3o+S9MMYURRkaGrpx4wadiGENjsyGS9O0o0ePVldXUwAQhfPFOOySRpskSSdPnhwZGaEjLQFEMHBAEITNmze3t7cblq2q6qzrW8750NDQkiVLApehfvnyZUgXVtQQ57ympkbAdaEQzbsmRVFOnDhB4XyG0j6fj/RmjA0ODs4rsNvtZoz5fD49IHQNrGkaRRFVVVVB3VhEfQiC4HA4Dh8+3NTU9PXrV/49o6Oj8wr8+vVrOovmwdHS0lJcXLxQ6oq/4HRtbHBWrFhRUlJSVFSUl5fndDqXLs34+vXbxo0bR0dHf+jG0IfPX7wo+u03VVX/6RDTF0RRnJyc9Hg8HR0djY2Nzc3NCxhYKf6yq/KsNycURUlLS1MUZXh4OPAubElGRpLNFuA7JPDY2Jjx3yjdbkHg+SdtskKab6O08C9sRDQi/Ga7v/MqTRY579fgCAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUea/KcYeB2ZrGl4AAAAASUVORK5CYII=" alt="YouLearn logo" width="96" height="96" style="border-radius:22px;display:block"></a><div style="flex:1;min-width:240px"><p class="kicker">Prize sponsor</p><h3 style="margin:6px 0 10px;font-size:clamp(22px,2.4vw,30px)">YouLearn</h3><p class="lede" style="margin:0 0 16px">YouLearn (Y Combinator, Spring 2025) is an AI tutor that turns your learning materials into notes, quizzes and a tutor you can talk to. Every member of the three grand-prize teams wins 1 year of YouLearn Pro, a $144 value.</p><div class="links"><a class="btn btn-line" href="https://www.youlearn.ai" target="_blank" rel="noopener">Visit youlearn.ai</a></div></div></div> <div class="pitch reveal" id="sponsor-us">
+      <div>
+        <h3 class="pitch-h">Sponsor FROSTBYTE</h3>
+        <p class="pitch-lede">Put your tools in front of students learning to build healthcare AI, from middle school up, anywhere in the world.</p>
+        <dl class="pitch-list">
+          <div><dt>Who you reach</dt><dd>Students in grades 6–12 worldwide, building AI for patients, caregivers and clinicians from Jan 2 to 16.</dd></div>
+          <div><dt>What you get</dt><dd>Your logo on this site and on Devpost, plus a shoutout at the opening ceremony on Jan 2.</dd></div>
+          <div><dt>Ways to help</dt><dd>Add cash or credits to the prize pool, offer your product as a prize, send someone to judge, or share FROSTBYTE with your community.</dd></div>
+          <div><dt>Track record</dt><dd>Our host co-organized the Suvidha AI Virtual Hackathon, which drew 370+ registrants from around the world.</dd></div>
+        </dl>
+        <div class="links">
+          <a class="btn btn-pulse" href="mailto:team@frostbytehacks.org?subject=Sponsoring%20FROSTBYTE%202027">Become a sponsor</a>
+          <a class="text-link" href="mailto:team@frostbytehacks.org">team@frostbytehacks.org</a>
+        </div>
+      </div>
+      <ul class="slots" aria-label="Sponsor lineup">
+        <li><div class="slot title"><span>Title sponsor</span><b class="slot-brand"><svg class="vr-logo" aria-hidden="true"><use href="#vr-mark"/></svg>Vraelis</b></div></li>
+        <li><a class="slot open" href="mailto:team@frostbytehacks.org?subject=Sponsoring%20FROSTBYTE%202027"><span>Open spot</span><b>Your logo here</b></a></li>
+        <li><a class="slot open" href="mailto:team@frostbytehacks.org?subject=Sponsoring%20FROSTBYTE%202027"><span>Open spot</span><b>Your logo here</b></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="wrap divider reveal" aria-hidden="true"><svg viewBox="0 0 400 18" preserveAspectRatio="none"><path pathLength="1" d="M0 9 H120 L132 3 L144 15 L156 9 H400"/></svg><svg class="flake" viewBox="-13 -13 26 26"><path d="M0-11V11M-9.5-5.5L9.5 5.5M-9.5 5.5L9.5-5.5M-3-9L0-6 3-9M-3 9L0 6 3 9"/></svg><svg class="r" viewBox="0 0 400 18" preserveAspectRatio="none"><path pathLength="1" d="M0 9 H120 L132 3 L144 15 L156 9 H400"/></svg></div>
+<section class="block" id="people" aria-labelledby="people-h" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal">07 / Team</p>
+      <h2 id="people-h">Who's behind FROSTBYTE</h2>
+    <p class="lede">Run by students, judged by people who build. Judging starts January 17 and scores health impact, technical execution, creativity and presentation.</p>
+    <div class="people">
+      <article class="person reveal">
+        <div class="avatar" style="background:#ff4d6d;color:#0b2436">AP</div>
+        <span class="role">Host</span>
+        <h3>Arav Parikh</h3>
+        <p>High school student in Folsom, California, building at the intersection of AI and healthcare. Previously co-organized the Suvidha AI Virtual Hackathon, which drew 370+ registrants from around the world.</p>
+        <p style="margin-top:12px"><a class="text-link" href="mailto:team@frostbytehacks.org">team@frostbytehacks.org</a></p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar" style="background:#1f6f8b">A</div>
+        <span class="role">Co-host</span>
+        <h3>Adarsh</h3>
+        <p>Co-runs FROSTBYTE alongside Arav, from the Discord to kickoff day. Find him in the server if you have questions.</p>
+      </article>
+      <article class="person tba reveal">
+        <div class="avatar" style="background:#bdd5de;color:#0c2535">?</div>
+        <span class="role" style="color:var(--cyan-ink)">Judging panel</span>
+        <h3>Announced before kickoff</h3>
+        <p>We're finalizing the panel now. Judges are introduced at the opening ceremony on January 2.</p>
+      </article>
+      <!-- Judge card template: copy one per confirmed judge, fill in the brackets, and paste it above the "Announced before kickoff" card.
+      <article class="person reveal">
+        <div class="avatar" style="background:#8fdcec;color:#0c2535">[INITIALS]</div>
+        <span class="role">Judge</span>
+        <h3>[JUDGE NAME]</h3>
+        <p>[ROLE], [ORGANIZATION]</p>
+      </article>
+      -->
+    </div>
+  </div>
+</section>
+
+<section class="block" id="rules" aria-labelledby="rules-h" style="background:#fff">
+  <div class="wrap rules-grid">
+    <div>
+      <p class="kicker reveal">08 / Rules</p>
+      <h2 id="rules-h">Rules and code of conduct</h2>
+      <p class="lede">Short version: build it during the event, be honest about your tools, keep real patient data out, and be kind.</p>
+    </div>
+    <div>
+      <ol class="rules">
+        <li><span>Open to students in grades 6–12, anywhere in the world. Students under 18 need a parent or guardian's permission. Teams of 1–4.</span></li>
+        <li><span>Teams may begin coding at 10 AM Pacific on Jan 2. All code must be written during the event. Open-source libraries and APIs are fine.</span></li>
+        <li><span>AI tools are allowed. List every AI tool and dataset you used in your submission.</span></li>
+        <li><span>Projects are student prototypes, not medical advice. Never use real patient data.</span></li>
+        <li><span>Be kind and respectful. No harassment, hate speech, spam or sharing anyone's personal info.</span></li>
+        <li><span>Submit on Devpost by Jan 16 at 11:45 PM Pacific. Late submissions aren't accepted, and breaking the rules can mean disqualification.</span></li>
+      </ol>
+      <p class="privacy">Privacy: the registration form asks for your name, email, school, grade, country and time zone, coding experience, and (optionally) your Discord username. We use it only to run FROSTBYTE and email you event updates, like the kickoff link and prompt. We never sell or share it. Students under 18 must have a parent or guardian's permission to join, and you confirm this when you register.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap divider reveal" aria-hidden="true"><svg viewBox="0 0 400 18" preserveAspectRatio="none"><path pathLength="1" d="M0 9 H120 L132 3 L144 15 L156 9 H400"/></svg><svg class="flake" viewBox="-13 -13 26 26"><path d="M0-11V11M-9.5-5.5L9.5 5.5M-9.5 5.5L9.5-5.5M-3-9L0-6 3-9M-3 9L0 6 3 9"/></svg><svg class="r" viewBox="0 0 400 18" preserveAspectRatio="none"><path pathLength="1" d="M0 9 H120 L132 3 L144 15 L156 9 H400"/></svg></div>
+<section class="block" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <p class="kicker reveal">09 / FAQ</p>
+      <h2 id="faq-h">Questions</h2>
+    <div class="faq">
+      <details><summary>How do I sign up?</summary><p>Every teammate does two things: fills out the <a class="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdxoZJynf__wgqtnYIQlvPkkjw6E1CndErqss_q6dxOL3mvlw/viewform" target="_blank" rel="noopener">registration form</a> and registers on <a class="text-link" href="https://frost-byte.devpost.com" target="_blank" rel="noopener">Devpost</a>. We email the kickoff link and mystery prompt to the address you register with. Joining the <a class="text-link" href="https://discord.gg/Ff3ccmNk2s" target="_blank" rel="noopener">Discord</a> is optional, but it's the best place for help and teammates.</p></details>
+      <details><summary>When and where is kickoff?</summary><p>Saturday, January 2, 2027, at 9:00 AM Pacific, live on Zoom. We email the Zoom link and the prompt to every registered participant and post them in Discord, so you still get the prompt if you can't watch live. Teams may start coding at 10:00 AM Pacific.</p></details>
+      <details><summary>I'm not on Pacific time. When is everything for me?</summary><p>All times on this site are Pacific Time (PT). Kickoff is 9:00 AM PT on Jan 2, and submissions close at 11:45 PM PT on Jan 16.<span class="lt" data-t="2027-01-02T17:00:00Z" data-prefix="Kickoff for you: " hidden></span><span class="lt" data-t="2027-01-17T07:45:00Z" data-prefix="Deadline for you: " hidden></span></p></details>
+      <details><summary>What is the mystery prompt?</summary><p>One healthcare challenge that everyone builds for, revealed at the opening ceremony on Jan 2. There's one category, healthcare, and no separate tracks. Until kickoff the prompt stays secret, so everyone starts at the same moment.</p></details>
+      <details><summary>Who can join?</summary><p>Any middle or high school student, grades 6 through 12, from anywhere in the world. Students under 18 need a parent or guardian's permission.</p></details>
+      <details><summary>Does it cost anything?</summary><p>No. FROSTBYTE is completely free.</p></details>
+      <details><summary>Do I need experience?</summary><p>No. Beginners are welcome, and you can ask questions in the Discord anytime.</p></details>
+      <details><summary>Do I need to know medicine?</summary><p>No. Pick a health problem you care about and research it. Projects are student prototypes, not medical advice or real diagnosis tools.</p></details>
+      <details><summary>How big can teams be?</summary><p>One to four people. Build solo, or find teammates in the Discord #team-up channel.</p></details>
+      <details><summary>What do I need to submit?</summary><p>On Devpost, by Jan 16 at 11:45 PM Pacific: a demo video of 3 minutes or less, a link to your code, a short description, and every AI tool and dataset you used. Only use made-up or public data. Never use real patient data.</p></details>
+      <details><summary>What can I win?</summary><p>Right now there's $1,000 in prizes from Vraelis for the top three teams: 1st place $500, 2nd $300, 3rd $200. Each prize goes to the team and is split evenly between cash and Vraelis credits. The pool grows as more sponsors join.</p></details>
+      <details><summary>How is it judged?</summary><p>Judging begins January 17. Judges score each project on health impact, technical execution, creativity and presentation. We'll announce the panel before kickoff, and winners are announced January 24.</p></details>
+      <details><summary>I'm a parent. What should I know?</summary><p>FROSTBYTE is free, fully online and run by students. Students under 18 need your permission and confirm it when they register. The registration form asks for name, email, school, grade, country and time zone, coding experience and, optionally, a Discord username. We use it only to run FROSTBYTE and email event updates, and we never sell or share it. Questions? Email Arav at <a class="text-link" href="mailto:team@frostbytehacks.org">team@frostbytehacks.org</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-h">
+  <canvas id="sky2" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 id="final-h">Spend winter break building AI for health.</h2>
+    <p>Solo or with up to three friends. No experience needed.</p>
+    <div class="hero-cta">
+      <a class="btn btn-pulse" href="https://docs.google.com/forms/d/e/1FAIpQLSdxoZJynf__wgqtnYIQlvPkkjw6E1CndErqss_q6dxOL3mvlw/viewform" target="_blank" rel="noopener">Register free</a>
+      <a class="btn btn-ghost" href="https://discord.gg/Ff3ccmNk2s" target="_blank" rel="noopener">Join the Discord</a>
+    </div>
+    <p class="final-note">Then join on <a class="text-link-light" href="https://frost-byte.devpost.com" target="_blank" rel="noopener">Devpost</a>, where your team submits by Jan 16 at 11:45 PM Pacific.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>FROSTBYTE 2027. Hosted by Arav Parikh and Adarsh. Sponsored by <a href="https://vraelis.com/" target="_blank" rel="noopener">Vraelis</a>.</span>
+    <nav aria-label="Footer"><a href="https://frost-byte.devpost.com" target="_blank" rel="noopener">Devpost</a><a href="https://discord.gg/Ff3ccmNk2s" target="_blank" rel="noopener">Discord</a><a href="#sponsor-us">Sponsor</a><a href="mailto:team@frostbytehacks.org">Email</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduce = reduceMQ.matches;
+  const onMQ = (mq, fn) => mq.addEventListener ? mq.addEventListener('change', fn) : mq.addListener(fn);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const nav = document.getElementById('nav');
+
+  const mark = document.getElementById('mark');
+  const cFill = document.getElementById('markFill');
+  const cFrost = document.getElementById('markFrost');
+  const WORD = 'FROSTBYTE';
+  let growToken = 0;
+
+  function sizeCanvas(c, w, h){ c.width = Math.round(w*dpr); c.height = Math.round(h*dpr); const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return x; }
+
+  function buildMark(animate){
+    const token = ++growToken;
+    const w = mark.clientWidth, h = mark.clientHeight;
+    const fx = sizeCanvas(cFill, w, h), gx = sizeCanvas(cFrost, w, h);
+    let fs = h * 0.86;
+    fx.font = `900 ${fs}px Unbounded`;
+    const tw = fx.measureText(WORD).width;
+    if (tw > w * 0.98) fs *= (w * 0.98) / tw;
+    const font = `900 ${fs}px Unbounded`;
+    const cx = w/2, cy = h/2 + fs*0.04;
+
+    fx.font = font; fx.textAlign='center'; fx.textBaseline='middle';
+    const g = fx.createLinearGradient(0, cy-fs/2, 0, cy+fs/2);
+    g.addColorStop(0,'#ffffff'); g.addColorStop(.45,'#c9f4fc'); g.addColorStop(1,'#46bcd8');
+    fx.fillStyle = g; fx.fillText(WORD, cx, cy);
+    fx.lineWidth = Math.max(1, fs/90); fx.strokeStyle='rgba(255,255,255,.55)'; fx.strokeText(WORD, cx, cy);
+
+    const m = document.createElement('canvas'); m.width = Math.ceil(w); m.height = Math.ceil(h);
+    const mx = m.getContext('2d'); mx.font = font; mx.textAlign='center'; mx.textBaseline='middle'; mx.fillText(WORD, cx, cy);
+    const data = mx.getImageData(0,0,m.width,m.height).data;
+    const inside = (x,y) => { x|=0; y|=0; return x>=0&&y>=0&&x<m.width&&y<m.height&&data[(y*m.width+x)*4+3]>128; };
+
+    const seeds = [];
+    let tries = 0; const want = Math.round(28 + w/18);
+    while (seeds.length < want && tries++ < 20000){ const x=Math.random()*w, y=Math.random()*h; if (inside(x,y)) seeds.push([x,y]); }
+
+    const segs = []; const step = Math.max(2.2, fs/60); const DUR = 1700;
+    const HEX = [0,1,2,3,4,5].map(i => i*Math.PI/3);
+    function grow(x,y,ang,len,depth,t0){
+      let t = t0;
+      for (let d = 0, i = 0; d < len; d += step, i++){
+        const nx = x + Math.cos(ang)*step, ny = y + Math.sin(ang)*step;
+        if (!inside(nx,ny)) return;
+        segs.push({x1:x,y1:y,x2:nx,y2:ny,t,depth});
+        x = nx; y = ny; t += 9 + depth*3;
+        if (depth < 3 && i>1 && i % 3 === 0){
+          const l = (len-d)*0.5;
+          grow(x,y,ang+Math.PI/3,l,depth+1,t);
+          grow(x,y,ang-Math.PI/3,l,depth+1,t);
+        }
+      }
+    }
+    seeds.forEach(([x,y]) => {
+      const t0 = Math.random()*500;
+      const base = HEX[(Math.random()*6)|0] + (Math.random()-.5)*0.15;
+      HEX.forEach(a => grow(x,y,base+a, fs*(0.16+Math.random()*0.14), 0, t0));
+    });
+    segs.sort((a,b)=>a.t-b.t);
+
+    gx.lineCap='round';
+    const draw = s => {
+      gx.strokeStyle = s.depth===0 ? 'rgba(255,255,255,.95)' : `rgba(190,240,252,${0.85 - s.depth*0.18})`;
+      gx.lineWidth = Math.max(.6, (fs/55) * (1 - s.depth*0.25));
+      gx.beginPath(); gx.moveTo(s.x1,s.y1); gx.lineTo(s.x2,s.y2); gx.stroke();
+    };
+
+    if (!animate){ segs.forEach(draw); mark.classList.add('done'); return; }
+    mark.classList.remove('done');
+    let i = 0; const start = performance.now();
+    const tick = now => {
+      if (token !== growToken) return;
+      const el = now - start;
+      while (i < segs.length && segs[i].t <= el) draw(segs[i++]);
+      if (i < segs.length && el < DUR*2.2) requestAnimationFrame(tick);
+      else { while (i < segs.length) draw(segs[i++]); mark.classList.add('done'); }
+    };
+    requestAnimationFrame(tick);
+  }
+
+  document.fonts.load('900 100px Unbounded').then(() => buildMark(!reduce)).catch(() => buildMark(false));
+  let rz; let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => buildMark(false), 150); });
+
+  const ecg = document.getElementById('ecg');
+  let ex, ew, eh, ecgX = 0, lastY = null, lastT = performance.now();
+  function sizeEcg(){ ew = ecg.clientWidth; eh = ecg.clientHeight; ex = sizeCanvas(ecg, ew, eh); ecgX = 0; lastY = null; if (reduce) staticEcg(); }
+  function beat(p){
+    const g = (c,wd,a) => a*Math.exp(-((p-c)**2)/(2*wd*wd));
+    return g(.18,.025,.12) - g(.3,.008,.18) + g(.33,.01,1) - g(.36,.009,.32) + g(.56,.04,.26);
+  }
+  const yAt = x => { const period = 190; const p = ((x % period)+period)%period/period; return eh*0.62 - beat(p)*eh*0.5; };
+  function staticEcg(){
+    ex.clearRect(0,0,ew,eh); ex.strokeStyle='#ff4d6d'; ex.lineWidth=2; ex.beginPath();
+    for (let x=0;x<=ew;x+=1){ const y=yAt(x); x?ex.lineTo(x,y):ex.moveTo(x,y); } ex.stroke();
+  }
+  let ecgOn = false, ecgVisible = true;
+  function startEcg(){ if (ecgOn || reduce || !ecgVisible) return; ecgOn = true; lastT = performance.now(); requestAnimationFrame(loopEcg); }
+  function loopEcg(now){
+    if (reduce || !ecgVisible){ ecgOn = false; if (reduce) staticEcg(); return; }
+    const dt = Math.min(64, now - lastT); lastT = now;
+    const adv = dt * 0.16;
+    ex.lineCap='round'; ex.lineJoin='round';
+    for (let k=0; k<adv; k+=1){
+      const x = ecgX % ew;
+      if (x < 1) lastY = null;
+      ex.clearRect(x+1, 0, 26, eh);
+      const y = yAt(ecgX);
+      ex.strokeStyle='#ff4d6d'; ex.lineWidth=2.2; ex.shadowColor='rgba(255,77,109,.8)'; ex.shadowBlur=8;
+      if (lastY !== null){ ex.beginPath(); ex.moveTo(x-1,lastY); ex.lineTo(x,y); ex.stroke(); }
+      ex.shadowBlur=0; lastY = y; ecgX += 1;
+    }
+    requestAnimationFrame(loopEcg);
+  }
+  sizeEcg(); addEventListener('resize', sizeEcg);
+  new IntersectionObserver(es => { ecgVisible = es[0].isIntersecting; startEcg(); }).observe(ecg);
+
+  function makeSky(canvas, opts){
+    const host = canvas.parentElement;
+    let w, h, ctx, flakes = [], mx = -999, my = -999, t0 = performance.now(), visible = true;
+    function size(){
+      w = host.clientWidth; h = host.clientHeight; ctx = sizeCanvas(canvas, w, h);
+      let n = Math.round(w*h/ (opts.density||9000)); if (w < 700) n = Math.min(n, 70);
+      flakes = Array.from({length:n}, () => ({x:Math.random()*w, y:Math.random()*h, z:Math.random(), vx:0, vy:0, ph:Math.random()*6.28}));
+      if (reduce) frame(performance.now());
+    }
+    host.addEventListener('pointermove', e => { const b = host.getBoundingClientRect(); mx = e.clientX-b.left; my = e.clientY-b.top; });
+    host.addEventListener('pointerleave', () => { mx = my = -999; });
+    let running = false;
+    const loop = now => { if (reduce || !visible){ running = false; return; } frame(now); requestAnimationFrame(loop); };
+    const start = () => { if (running || reduce || !visible) return; running = true; requestAnimationFrame(loop); };
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; start(); }).observe(host);
+    function aurora(t){
+      if (!opts.aurora) return;
+      const bands = [[ 'rgba(111,227,245,', .16, .18, 0], ['rgba(120,255,196,', .10, .26, 2.1], ['rgba(170,140,255,', .08, .34, 4.2]];
+      ctx.globalCompositeOperation = 'lighter';
+      bands.forEach(([c, a, yb, off]) => {
+        const g = ctx.createLinearGradient(0, h*yb - 90, 0, h*yb + 140);
+        g.addColorStop(0, c+'0)'); g.addColorStop(.45, c+a+')'); g.addColorStop(1, c+'0)');
+        ctx.fillStyle = g; ctx.beginPath();
+        const px = (mx > -999 ? (mx/w - .5) : 0) * 30;
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w + 20; x += 20){
+          const y = h*yb + Math.sin(x*0.004 + t*0.00035 + off)*46 + Math.sin(x*0.011 - t*0.0006 + off)*18 + px;
+          ctx.lineTo(x, y);
+        }
+        for (let x = w + 20; x >= 0; x -= 20){
+          const y = h*yb + 150 + Math.sin(x*0.005 + t*0.0003 + off)*30;
+          ctx.lineTo(x, y);
+        }
+        ctx.closePath(); ctx.fill();
+      });
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    function frame(now){
+      const t = now - t0;
+      ctx.clearRect(0,0,w,h);
+      aurora(t);
+      for (const f of flakes){
+        const sp = .25 + f.z*.9;
+        const dx = f.x - mx, dy = f.y - my, d2 = dx*dx + dy*dy;
+        if (d2 < 14000){ const k = (1 - d2/14000) * 1.6; const d = Math.sqrt(d2)||1; f.vx += dx/d*k; f.vy += dy/d*k; }
+        f.vx *= .93; f.vy *= .93;
+        f.x += Math.sin(t*0.0008 + f.ph)*.25*sp + f.vx; f.y += sp + f.vy;
+        if (f.y > h + 4){ f.y = -4; f.x = Math.random()*w; }
+        if (f.x < -4) f.x = w + 4; if (f.x > w + 4) f.x = -4;
+        const s = f.z > .85 ? 3 : f.z > .5 ? 2 : 1.5;
+        ctx.fillStyle = `rgba(220,248,255,${.25 + f.z*.6})`;
+        ctx.fillRect(Math.round(f.x), Math.round(f.y), s, s);
+      }
+    }
+    size(); addEventListener('resize', size);
+    start();
+    return { start, draw: () => frame(performance.now()) };
+  }
+  const skies = [makeSky(document.getElementById('sky'), {aurora:true, density:7000}), makeSky(document.getElementById('sky2'), {aurora:true, density:9000})];
+
+  const cGlint = document.getElementById('markGlint');
+  function glint(){
+    if (reduce || !mark.classList.contains('done') || scrollY > innerHeight) return;
+    const w = mark.clientWidth, h = mark.clientHeight, gx = sizeCanvas(cGlint, w, h);
+    const st = performance.now(), dur = 1300;
+    (function f(now){
+      const p = (now - st)/dur; gx.clearRect(0,0,w,h);
+      if (p >= 1) return;
+      const x = -w*.3 + p*w*1.6;
+      const g = gx.createLinearGradient(x-120, 0, x+120, h);
+      g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(.5,'rgba(255,255,255,.95)'); g.addColorStop(1,'rgba(255,255,255,0)');
+      gx.globalCompositeOperation='source-over'; gx.fillStyle = g; gx.fillRect(0,0,w,h);
+      gx.globalCompositeOperation='destination-in'; gx.drawImage(cFill, 0, 0, w, h);
+      requestAnimationFrame(f);
+    })(st);
+  }
+  setTimeout(glint, 3200); setInterval(glint, 6500);
+  let refreezeAt = 0;
+  const refreeze = () => { if (performance.now() - refreezeAt < (reduce ? 400 : 2500)) return; refreezeAt = performance.now(); buildMark(!reduce); if (!reduce) setTimeout(glint, 2300); };
+  mark.addEventListener('click', refreeze);
+  mark.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !reduce) refreeze(); });
+  const heroEl = document.querySelector('.hero');
+  heroEl.addEventListener('pointermove', e => {
+    if (reduce) return;
+    const b = heroEl.getBoundingClientRect();
+    const nx = (e.clientX - b.left)/b.width - .5, ny = (e.clientY - b.top)/b.height - .5;
+    mark.style.transform = `perspective(900px) rotateY(${nx*6}deg) rotateX(${-ny*5}deg) translate3d(${nx*10}px,${ny*6}px,0)`;
+  });
+  heroEl.addEventListener('pointerleave', () => { mark.style.transform = ''; });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.25});
+  document.querySelectorAll('.podium, .reveal').forEach(el => io.observe(el));
+  document.querySelectorAll('.layer').forEach((el, i) => { el.style.transitionDelay = (i*.12)+'s'; el.querySelectorAll('.layer-core,.layer-date,.layer-items').forEach(c => c.style.transitionDelay = (i*.18)+'s'); io.observe(el); });
+
+  const podium = document.querySelector('.podium');
+  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
+    podium.querySelectorAll('.step-amt').forEach(el => { const target = +el.textContent.replace(/\D/g,''); if (reduce) return; const st = performance.now() + 700;
+      (function f(now){ const p = Math.min(1, Math.max(0, (now - st)/1000)); el.textContent = '$' + Math.round(target*(1-Math.pow(1-p,3))); if (p < 1) requestAnimationFrame(f); })(st); });
+  }, {threshold:.3}).observe(podium);
+
+  const KICK = Date.UTC(2027,0,2,17,0,0);
+  const CLOSE = Date.UTC(2027,0,17,7,45,0);
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,'0');
+  const fmtLocal = t => new Date(t).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+  const samePT = t => { try { const o = {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}; return new Intl.DateTimeFormat('en-US',{...o,timeZone:'America/Los_Angeles'}).format(t) === new Intl.DateTimeFormat('en-US',o).format(t); } catch(e){ return true; } };
+  const whenLine = (pt, t) => { try { return samePT(t) ? pt + ' (your time zone)' : `${pt}. That's ${fmtLocal(t)} for you.`; } catch(e){ return pt; } };
+  $('localTime').textContent = whenLine('Jan 2, 9:00 AM Pacific', KICK);
+  document.querySelectorAll('.lt[data-t]').forEach(el => { const t = Date.parse(el.dataset.t); if (isNaN(t) || samePT(t)) return; try { el.textContent = (el.dataset.prefix || 'Your time: ') + fmtLocal(t); el.hidden = false; } catch(e){} });
+  let closeShown = false;
+  function tickClock(){
+    const now = Date.now();
+    let target = KICK, label = 'Kickoff in';
+    if (now >= KICK){ target = CLOSE; label = 'Submissions close in'; if (!closeShown){ closeShown = true; $('localTime').textContent = whenLine('Jan 16, 11:45 PM Pacific', CLOSE); } }
+    if (now >= CLOSE){ $('clockLabel').textContent = 'Submissions are closed. Judging is underway.'; ['d','h','m','s'].forEach(k=>$('cd-'+k).textContent='00'); return; }
+    $('clockLabel').textContent = label;
+    let s = Math.max(0, Math.floor((target-now)/1000));
+    const d = Math.floor(s/86400); s%=86400; const h = Math.floor(s/3600); s%=3600; const m = Math.floor(s/60); s%=60;
+    [['d',d],['h',h],['m',m],['s',s]].forEach(([k,v]) => { const el = $('cd-'+k), nv = pad(v); if (el.textContent !== nv){ if (reduce) el.textContent = nv; else el.innerHTML = '<span class="roll">' + nv + '</span>'; } });
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* ---- PROMPT.EXE: rub-away frost ---- */
+  const vault = $('vault');
+  vault.querySelector('.frost')?.remove();
+  const fc = document.createElement('canvas'); fc.className = 'frostc'; fc.setAttribute('aria-hidden','true');
+  const pc = document.createElement('canvas'); pc.className = 'frostp'; pc.setAttribute('aria-hidden','true');
+  const vbtn = vault.querySelector('.vault-btn');
+  vault.insertBefore(fc, vbtn); vault.insertBefore(pc, vbtn);
+  let fw, fh, fctx, pctx, tex, lastPt = null, lastRub = 0, inView = false, looping = false;
+  const bits = [];
+  function buildTex(){
+    tex = document.createElement('canvas'); tex.width = fc.width; tex.height = fc.height;
+    const t = tex.getContext('2d'); t.setTransform(dpr,0,0,dpr,0,0);
+    const g = t.createLinearGradient(0,0,fw,fh); g.addColorStop(0,'rgba(236,250,253,.97)'); g.addColorStop(1,'rgba(178,224,238,.97)');
+    t.fillStyle = g; t.fillRect(0,0,fw,fh);
+    for (let i=0;i<28;i++){ const x=Math.random()*fw, y=Math.random()*fh, rr=40+Math.random()*120; const rg=t.createRadialGradient(x,y,0,x,y,rr); rg.addColorStop(0,'rgba(255,255,255,.35)'); rg.addColorStop(1,'rgba(255,255,255,0)'); t.fillStyle=rg; t.fillRect(x-rr,y-rr,rr*2,rr*2); }
+    t.lineCap='round';
+    for (let c=0;c<16;c++){
+      const cx=Math.random()*fw, cy=Math.random()*fh, L=14+Math.random()*34, a0=Math.random()*Math.PI;
+      t.strokeStyle=`rgba(255,255,255,${.45+Math.random()*.4})`; t.lineWidth=1.1;
+      for (let k=0;k<6;k++){ const a=a0+k*Math.PI/3, ex2=cx+Math.cos(a)*L, ey2=cy+Math.sin(a)*L; t.beginPath(); t.moveTo(cx,cy); t.lineTo(ex2,ey2); t.stroke();
+        for (const f of [.45,.7]){ const bx=cx+Math.cos(a)*L*f, by=cy+Math.sin(a)*L*f, l=L*.28; [a+Math.PI/4,a-Math.PI/4].forEach(b=>{ t.beginPath(); t.moveTo(bx,by); t.lineTo(bx+Math.cos(b)*l,by+Math.sin(b)*l); t.stroke(); }); } }
+    }
+    const n = Math.round(fw*fh/30);
+    for (let i=0;i<n;i++){ t.fillStyle=`rgba(255,255,255,${Math.random()*.55})`; t.fillRect(Math.random()*fw, Math.random()*fh, 1, 1); }
+  }
+  function paintFull(){ fctx.save(); fctx.setTransform(1,0,0,1,0,0); fctx.globalCompositeOperation='source-over'; fctx.globalAlpha=1; fctx.clearRect(0,0,fc.width,fc.height); fctx.drawImage(tex,0,0); fctx.restore(); }
+  function sizeFrost(){ fw = vault.clientWidth; fh = vault.clientHeight; fctx = sizeCanvas(fc, fw, fh); pctx = sizeCanvas(pc, fw, fh); buildTex(); paintFull(); }
+  function rub(x, y){
+    const R = Math.max(34, fw*0.085);
+    const pts = []; if (lastPt){ const dx=x-lastPt[0], dy=y-lastPt[1], d=Math.hypot(dx,dy), st=Math.max(1, Math.ceil(d/(R*.3))); for (let i=1;i<=st;i++) pts.push([lastPt[0]+dx*i/st, lastPt[1]+dy*i/st]); } else pts.push([x,y]);
+    fctx.globalCompositeOperation='destination-out';
+    pts.forEach(([px2,py2]) => { const g=fctx.createRadialGradient(px2,py2,0,px2,py2,R); g.addColorStop(0,'rgba(0,0,0,.9)'); g.addColorStop(.6,'rgba(0,0,0,.55)'); g.addColorStop(1,'rgba(0,0,0,0)'); fctx.fillStyle=g; fctx.fillRect(px2-R,py2-R,R*2,R*2); });
+    fctx.globalCompositeOperation='source-over';
+    lastPt = [x,y]; lastRub = performance.now();
+    if (!reduce && bits.length < 160) for (let i=0;i<3;i++) bits.push({x:x+(Math.random()-.5)*R, y:y+(Math.random()-.5)*R*.6, vx:(Math.random()-.5)*1.6, vy:-Math.random()*1.4, life:1, s:Math.random()<.3?3:2});
+    kick();
+  }
+  function loop(){
+    looping = true;
+    const now = performance.now();
+    if (now - lastRub > 900 && !reduce){ fctx.save(); fctx.setTransform(1,0,0,1,0,0); fctx.globalAlpha=.03; fctx.drawImage(tex,0,0); fctx.restore(); }
+    pctx.clearRect(0,0,fw,fh);
+    for (let i=bits.length-1;i>=0;i--){ const b=bits[i]; b.vy+=.06; b.x+=b.vx; b.y+=b.vy; b.life-=.018; if (b.life<=0){ bits.splice(i,1); continue; } pctx.fillStyle=`rgba(255,255,255,${b.life})`; pctx.fillRect(b.x,b.y,b.s,b.s); if (b.s===3){ pctx.fillRect(b.x-2,b.y+1,7,1); pctx.fillRect(b.x+1,b.y-2,1,7); } }
+    if (inView && (bits.length || now - lastRub < 6000)) requestAnimationFrame(loop); else looping = false;
+  }
+  function kick(){ if (!looping) requestAnimationFrame(loop); }
+  const ptr = e => { const b = vault.getBoundingClientRect(); vault.classList.add('touched'); rub(e.clientX-b.left, e.clientY-b.top); };
+  vault.addEventListener('pointermove', ptr);
+  let taps = [];
+  vault.addEventListener('pointerdown', e => { if (e.target.closest('.vault-btn')) return; ptr(e); const now=performance.now(); taps = taps.filter(t=>now-t<1200); taps.push(now);
+    if (taps.length >= 3 && !reduce){ taps = []; vault.classList.remove('shake'); void vault.offsetWidth; vault.classList.add('shake'); } });
+  vault.addEventListener('animationend', () => vault.classList.remove('shake'));
+  let refrostT;
+  vbtn.addEventListener('click', () => {
+    vault.classList.add('touched'); clearTimeout(refrostT);
+    if (reduce){ fctx.save(); fctx.setTransform(1,0,0,1,0,0); fctx.clearRect(0,0,fc.width,fc.height); fctx.restore(); refrostT = setTimeout(paintFull, 5000); return; }
+    const st = performance.now(), dur = 1100, rows = 5; lastPt = null;
+    (function sweep(now){
+      const p = Math.min(1, (now - st) / dur), seg = p * rows, row = Math.min(rows - 1, Math.floor(seg)), f = seg - row;
+      rub((row % 2 ? 1 - f : f) * fw, fh * (row + .5) / rows);
+      if (p < 1) requestAnimationFrame(sweep); else lastPt = null;
+    })(st);
+  });
+  vault.addEventListener('pointerleave', () => { lastPt = null; if (reduce) paintFull(); });
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) kick(); }).observe(vault);
+  sizeFrost(); let fz; addEventListener('resize', () => { clearTimeout(fz); fz = setTimeout(sizeFrost, 150); });
+
+  /* ---- schedule: scroll-linked ice line ---- */
+  let updCore = () => {};
+  const core = document.querySelector('.core');
+  if (core){
+    const wrapEl = document.createElement('div'); wrapEl.className = 'core-wrap';
+    core.parentNode.insertBefore(wrapEl, core); wrapEl.appendChild(core);
+    const line = document.createElement('div'); line.className = 'core-line'; line.setAttribute('aria-hidden','true'); line.innerHTML = '<i></i><span><b></b></span>';
+    wrapEl.appendChild(line);
+    updCore = () => { const b = wrapEl.getBoundingClientRect(); if (b.bottom < -200 || b.top > innerHeight + 200) return; const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight*0.62 - b.top) / b.height)); line.style.setProperty('--p', p.toFixed(4)); };
+  }
+
+  /* ---- staggered reveals for headings, text and lists ---- */
+  if (!reduce) document.querySelectorAll('section.block, section.final').forEach(sec => {
+    let i = 0;
+    sec.querySelectorAll('h2, .lede, .kv, .sched-head p, .legend, .credits-note, .rules li, .privacy, .faq details, .final p, .final .hero-cta').forEach(el => {
+      if (el.closest('.reveal') || el.classList.contains('reveal')) return;
+      el.classList.add('reveal'); el.style.transitionDelay = Math.min(i++ * 0.08, 0.6) + 's'; io.observe(el);
+    });
+  });
+
+  /* ---- count-up facts ---- */
+  document.querySelectorAll('.fact strong').forEach(el => {
+    const txt = el.textContent, m = txt.match(/^(\D*)([\d,]+)(.*)$/);
+    if (!m || /–|-/.test(txt) || reduce) return;
+    const target = +m[2].replace(/,/g,''); if (!target) return;
+    el.textContent = m[1] + '0' + m[3];
+    new IntersectionObserver((es,o) => { if (!es[0].isIntersecting) return; o.disconnect(); const st = performance.now();
+      (function f(now){ const p = Math.min(1,(now-st)/1100), v = Math.round(target*(1-Math.pow(1-p,3))); el.textContent = m[1] + v.toLocaleString('en-US') + m[3]; if (p<1) requestAnimationFrame(f); })(st);
+    }, {threshold:.6}).observe(el);
+  });
+
+  /* ---- cursor-tracking frost light on cards (moved with transform only) ---- */
+  if (matchMedia('(pointer:fine)').matches) document.querySelectorAll('.person, .submit, .step-card, .pitch').forEach(el => {
+    el.classList.add('glow');
+    const clip = document.createElement('span'); clip.className = 'spot-clip'; clip.setAttribute('aria-hidden','true');
+    const spot = document.createElement('span'); spot.className = 'spot'; clip.appendChild(spot); el.prepend(clip);
+    el.addEventListener('pointermove', e => { if (reduce) return; const b = el.getBoundingClientRect(); spot.style.translate = `${Math.round(e.clientX-b.left)}px ${Math.round(e.clientY-b.top)}px`; });
+  });
+
+  /* ---- smooth FAQ accordions ---- */
+  document.querySelectorAll('.faq details').forEach(d => {
+    const sm = d.querySelector('summary'), body = document.createElement('div'); body.className = 'faq-body';
+    while (sm.nextSibling) body.appendChild(sm.nextSibling); d.appendChild(body);
+    sm.addEventListener('click', e => {
+      if (reduce) return; e.preventDefault(); if (d.dataset.anim) return; d.dataset.anim = '1';
+      const ease = 'cubic-bezier(.2,.8,.2,1)';
+      if (d.open){ d.classList.add('closing');
+        body.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{duration:170,easing:ease}).onfinish = () => { d.open = false; d.classList.remove('closing'); delete d.dataset.anim; };
+      } else { d.open = true;
+        body.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:320,easing:ease}).onfinish = () => { delete d.dataset.anim; }; }
+    });
+  });
+
+  /* ===== motion layer v3 ===== */
+  const prog = document.querySelector('.progress i');
+  const hero = document.querySelector('.hero'), heroWrap = hero.querySelector('.wrap');
+  const markEl = document.getElementById('mark'), skyEl = document.getElementById('sky');
+  const far = hero.querySelector('.ridges .far'), near = hero.querySelector('.ridges .near');
+  const fine = matchMedia('(pointer:fine)').matches;
+  let px = 0, py = 0;
+  if (fine) hero.addEventListener('pointermove', e => { if (reduce) return; const b = hero.getBoundingClientRect(); px = (e.clientX - b.left)/b.width - .5; py = (e.clientY - b.top)/b.height - .5; tick(); });
+
+  /* sparks wheel */
+  const SP = [
+    ['Patients','Help people understand their own care.','Medical words, follow-up steps and test results can be confusing. AI can turn them into something a patient actually gets.','A plain-language explainer for discharge instructions.','<path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/><path d="M5 12h4l1.5-3 3 6 1.5-3h4"/>'],
+    ['Caregivers','Lighten the load at home.','Families juggle meds, appointments and worry. Small tools can take real weight off.','A medication schedule helper for a family caring for a grandparent.','<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.5-4 2.8-6 5.5-6s5 2 5.5 6M13 20c.3-3 1.8-4.6 4-4.6s3.7 1.6 4 4.6"/>'],
+    ['Clinicians','Give time back to doctors and nurses.','Paperwork eats hours that could go to patients. Smarter workflows give them back.','A note summarizer tested only on made-up sample charts.','<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2"/>'],
+    ['Language & access','Care that works for everyone.','Language, vision, hearing and literacy should never block care.','A symptom checker with voice input and live translation.','<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>'],
+    ['Wellbeing','Support between appointments.','Mental health matters every day, not only at visits. Good tools know when to point to a real human.','A journaling companion that flags when to reach out to a trusted adult.','<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 21V9M12 13l-3-3M12 16l3-3"/>'],
+    ['Public health','See patterns across whole communities.','Open data can show where a community needs help before it is obvious.','A map of flu-season trends built from public datasets.','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>']
+  ];
+  const wheel = document.getElementById('wheel'), inner = document.getElementById('sparkInner'), tabsBox = document.getElementById('sparkTabs'), hitsBox = document.getElementById('wheelHits'), wheelBox = wheel.parentElement;
+  const sparks = document.getElementById('sparks');
+  const R1 = 190, R0 = 80, pt = (r, a) => [r*Math.sin(a*Math.PI/180), -r*Math.cos(a*Math.PI/180)];
+  let html = '<defs><linearGradient id="wgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9f3fb"/><stop offset="1" stop-color="#4fc6df"/></linearGradient></defs><g class="rot">';
+  SP.forEach((s, i) => {
+    const a0 = i*60 + 1.2, a1 = (i+1)*60 - 1.2, am = i*60 + 30;
+    const [x0,y0] = pt(R1,a0), [x1,y1] = pt(R1,a1), [x2,y2] = pt(R0,a1), [x3,y3] = pt(R0,a0), [ix,iy] = pt(136,am);
+    const d = `M${x0} ${y0}A${R1} ${R1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${R0} ${R0} 0 0 0 ${x3} ${y3}Z`;
+    html += `<g class="wedge" data-i="${i}"><path class="bg" d="${d}"/><path class="hl" d="${d}"/><g class="ico"><g transform="translate(${ix-18} ${iy-18}) scale(1.5)">${s[4]}</g></g></g>`;
+  });
+  html += '</g><circle class="hub" r="70"/><circle class="hub-ring" r="60"/><path class="heart" d="M0 6c-9-6-16-11-16-18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 7-7 12-16 18z" transform="translate(0 -2)"/><path class="pointer" d="M-206 0l18-11v22z"/>';
+  wheel.innerHTML = html;
+  const wedges = [...wheel.querySelectorAll('.wedge')];
+  SP.forEach((s, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'spark-tab'; b.textContent = s[0]; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => pick(i, true)); tabsBox.appendChild(b);
+    const am = (i*60 + 30) * Math.PI / 180, h = document.createElement('button');
+    h.type = 'button'; h.className = 'wheel-hit'; h.tabIndex = -1; h.setAttribute('aria-hidden', 'true');
+    h.style.left = (50 + 32.38*Math.sin(am)).toFixed(2) + '%'; h.style.top = (50 - 32.38*Math.cos(am)).toFixed(2) + '%';
+    h.addEventListener('click', () => pick(i, true));
+    h.addEventListener('pointerenter', () => { wedges[i].classList.add('hov'); if (fine && !pinned()) show(i); });
+    h.addEventListener('pointerleave', () => wedges[i].classList.remove('hov'));
+    hitsBox.appendChild(h);
+  });
+  const tabs = [...tabsBox.children];
+  let cur = -1, rot = 0;
+  function show(i){
+    if (i === cur) return; cur = i; const s = SP[i];
+    let target = 270 - (i*60 + 30); while (target - rot > 180) target -= 360; while (rot - target > 180) target += 360; rot = target;
+    wheelBox.style.setProperty('--r', rot);
+    wedges.forEach((w, k) => w.classList.toggle('on', k === i));
+    tabs.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-pressed', String(k === i)); });
+    inner.innerHTML = `<div class="num">0${i+1} / 06</div><h3>${s[0]}: ${s[1]}</h3><p>${s[2]}</p><span class="idea"><b>SPARK IDEA</b>${s[3]}</span>`;
+    if (!reduce){ inner.classList.remove('swap'); void inner.offsetWidth; inner.classList.add('swap'); }
+  }
+  const pinned = () => getComputedStyle(sparks.querySelector('.sparks-pin')).position === 'sticky';
+  function pick(i, jump){
+    if (jump && pinned()){ const top = sparks.getBoundingClientRect().top + scrollY; const span = sparks.offsetHeight - innerHeight; scrollTo({top: top + span*(i+.5)/SP.length, behavior: reduce ? 'auto' : 'smooth'}); }
+    show(i);
+  }
+  show(0);
+
+  /* nav active link */
+  const links = [...document.querySelectorAll('.navlinks a[href^="#"]')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+  /* mascot */
+  const bit = document.getElementById('bit'), say = document.getElementById('bitSay'), eyes = document.getElementById('bitEyes');
+  const tips = ['The prompt drops Jan 2 at 9 AM Pacific. Be on the Zoom!','Brand new to AI? Perfect. Beginners are welcome.','Teams of 1 to 4. Find teammates in the Discord.','Use made-up sample data, never real patient info.','Tip: practice one AI API call before kickoff.','It\'s free. Like, actually free.'];
+  let ti = 0, sayT;
+  bit.addEventListener('click', () => {
+    say.textContent = tips[ti++ % tips.length]; bit.classList.add('talk');
+    if (!reduce){ bit.classList.remove('hop'); void bit.offsetWidth; bit.classList.add('hop'); }
+    clearTimeout(sayT); sayT = setTimeout(() => bit.classList.remove('talk'), 3800);
+  });
+  if (fine) addEventListener('pointermove', e => {
+    if (reduce) return;
+    const b = bit.getBoundingClientRect(); if (!b.width) return;
+    const dx = e.clientX - (b.left + b.width/2), dy = e.clientY - (b.top + b.height/2), d = Math.hypot(dx, dy) || 1;
+    eyes.setAttribute('transform', `translate(${(dx/d*3).toFixed(2)} ${(dy/d*3).toFixed(2)})`);
+  }, {passive:true});
+
+  /* magnetic hero buttons */
+  if (fine) document.querySelectorAll('.magnet').forEach(b => {
+    b.addEventListener('pointermove', e => { if (reduce) return; const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX-r.left-r.width/2)*.18).toFixed(1)}px ${((e.clientY-r.top-r.height/2)*.3).toFixed(1)}px`; });
+    b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+  });
+
+  document.querySelectorAll('.kicker.reveal, .divider.reveal').forEach(el => io.observe(el));
+
+  /* one rAF scroll loop: progress, parallax, wheel, nav */
+  let rq = false;
+  function tick(){ if (!rq){ rq = true; requestAnimationFrame(frame); } }
+  function frame(){
+    rq = false; const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('solid', y > 40);
+    prog.style.setProperty('--sp', H > 0 ? (y/H).toFixed(4) : 0);
+    updCore();
+    if (!reduce){
+      const hh = hero.offsetHeight;
+      if (y < hh + 100){
+        const k = Math.min(y/hh, 1);
+        skyEl.style.transform = `translate3d(${px*-14}px,${y*.45}px,0)`;
+        far.style.transform = `translate3d(${px*-22}px,${y*.32 + py*-6}px,0)`;
+        near.style.transform = `translate3d(${px*-40}px,${y*.16 + py*-10}px,0)`;
+        markEl.style.translate = `0 ${(y*.22).toFixed(1)}px`; markEl.style.scale = (1 - k*.06).toFixed(4);
+        heroWrap.style.opacity = (1 - Math.max(0, k - .35)*1.3).toFixed(3);
+        bit.style.transform = `translate3d(${px*30}px,${y*-.12 + py*14}px,0)`;
+      }
+    }
+    if (pinned()){
+      const b = sparks.getBoundingClientRect(), span = sparks.offsetHeight - innerHeight;
+      if (b.top <= 0 && b.bottom >= innerHeight){ const p = Math.min(Math.max(-b.top/span, 0), .9999); show(Math.floor(p*SP.length)); }
+      else if (b.top > 0) show(0); else show(SP.length-1);
+    }
+    let on = null; secs.forEach((s, k) => { const r = s.getBoundingClientRect(); if (r.top < innerHeight*.4 && r.bottom > innerHeight*.4) on = k; });
+    links.forEach(a => a.classList.toggle('on', on !== null && a.getAttribute('href') === '#'+secs[on].id));
+  }
+  addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); frame();
+
+  /* mobile menu */
+  const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  let menuT;
+  const menuOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
+  function setMenu(open){
+    clearTimeout(menuT);
+    menuBtn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open);
+    if (open){ menu.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('show'))); const first = menu.querySelector('a'); if (first) first.focus({preventScroll:true}); }
+    else { menu.classList.remove('show'); menuT = setTimeout(() => { menu.hidden = true; }, reduce ? 0 : 260); }
+  }
+  menuBtn.addEventListener('click', () => setMenu(!menuOpen()));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen()){ setMenu(false); menuBtn.focus(); } });
+  onMQ(matchMedia('(min-width: 1041px)'), e => { if (e.matches && menuOpen()) setMenu(false); });
+
+  /* respect changes to the reduced-motion setting without a reload */
+  onMQ(reduceMQ, e => {
+    reduce = e.matches;
+    if (reduce){
+      [skyEl, far, near, bit].forEach(el => { el.style.transform = ''; });
+      markEl.style.translate = ''; markEl.style.scale = ''; markEl.style.transform = ''; heroWrap.style.opacity = '';
+      document.querySelectorAll('.magnet').forEach(b => { b.style.translate = ''; });
+      staticEcg(); skies.forEach(sk => sk.draw());
+    } else { startEcg(); skies.forEach(sk => sk.start()); }
+    tick();
+  });
+})();
+</script>
+</body>
+</html>
