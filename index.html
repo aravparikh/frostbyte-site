@@ -208,7 +208,10 @@ section.block{padding:clamp(64px,9vw,120px) 0}
 .vr-logo{flex:none;width:auto;height:clamp(76px,10vw,140px);aspect-ratio:336/643;color:var(--ink)}
 .slot .vr-logo{height:34px;color:#fff;margin-right:12px}
 .slot-brand{display:flex;align-items:center}
-.slot-logo{flex:none;width:34px;height:34px;margin-right:12px}
+.slot-logo{flex:none;width:clamp(24px,2.4vw,34px);height:clamp(24px,2.4vw,34px);margin-right:10px}
+.slot{min-width:0}
+.slot-brand{min-width:0;overflow-wrap:anywhere}
+.slots li:not(:first-child) .slot b{font-size:clamp(15px,1.45vw,21px)}
 .vraelis small{display:table;font:700 12px/1 var(--pixel);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan-ink);border:1px solid currentColor;border-radius:999px;padding:7px 12px 6px;margin-top:18px;background:rgba(111,227,245,.12)}
 .links{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
 .text-link,.text-link-light{position:relative;font-weight:600;color:var(--cyan-ink);text-underline-offset:4px}
@@ -468,7 +471,7 @@ button.mark{display:block;padding:0;border:0;background:none;color:inherit;font:
 .pitch-list div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 16px;padding:12px 0;border-top:1px solid var(--ice-2)}
 .pitch-list dt{font-weight:600}
 .pitch-list dd{margin:0;color:var(--muted)}
-.slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:12px;align-content:start}
 .slots li:first-child{grid-column:1/-1}
 .slot{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:118px;padding:18px;border-radius:16px;text-decoration:none}
 .slot span{margin-bottom:6px;font:400 14px var(--pixel);letter-spacing:.12em;color:var(--cyan-ink)}
