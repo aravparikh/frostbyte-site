@@ -499,12 +499,23 @@ button.mark{display:block;padding:0;border:0;background:none;color:inherit;font:
 .title-sp .sp-links a{color:var(--cyan);font-weight:600;text-underline-offset:4px}
 .title-sp .sp-links a:hover{color:#fff}
 .tier-label{margin:36px 0 16px;font:700 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.logo-tile{display:flex;align-items:center;justify-content:center;gap:12px;height:112px;padding:0 24px;border-radius:18px;background:#fff;box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(11,36,54,.35);text-decoration:none;transition:transform .25s}
-.logo-tile:hover{transform:translateY(-4px)}
-.logo-tile img{height:36px;width:auto;max-width:100%;object-fit:contain}
-.logo-tile img.icon{width:36px;border-radius:9px}
-.logo-tile span{font:700 22px/1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+/* sponsor marquee: two identical groups slide left by exactly one group width, so the loop is seamless */
+.marquee{position:relative;overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq-slide var(--mq-dur,50s) linear infinite}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+.mq-group{display:flex;align-items:center;flex-shrink:0}
+.mq-logo{display:flex;align-items:center;gap:12px;height:64px;margin-right:clamp(48px,6vw,96px);text-decoration:none;filter:grayscale(1);opacity:.55;transition:filter .35s,opacity .35s,transform .35s}
+.mq-logo:hover,.mq-logo:focus-visible{filter:none;opacity:1;transform:scale(1.06)}
+.mq-logo img{height:34px;width:auto;display:block}
+.mq-logo img.icon{width:34px;border-radius:8px}
+.mq-logo span{font:700 22px/1 var(--display);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+@keyframes mq-slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .mq-track{animation:none;width:auto}
+  .mq-group{flex-wrap:wrap;justify-content:center;row-gap:8px}
+  .mq-group[aria-hidden]{display:none}
+  .marquee{-webkit-mask-image:none;mask-image:none}
+}
 .sponsor-cta{margin-top:28px;color:var(--muted)}
 @media (max-width:700px){.title-sp{grid-template-columns:1fr}}
 
@@ -588,16 +599,12 @@ html{scroll-padding-top:110px}
 .hero{padding-top:158px}
 .menu{top:102px;max-height:calc(100vh - 102px)}
 /* ===== prize emphasis: hero prize banner + per-person tiers ===== */
-.prize-banner{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 28px;max-width:760px;margin:0 auto 30px;padding:20px 26px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(255,77,109,.20),rgba(111,227,245,.10) 60%,rgba(26,152,255,.16));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 24px 60px -30px rgba(255,77,109,.7);transition:transform .25s,box-shadow .25s}
+.prize-banner{display:flex;flex-direction:column;align-items:center;gap:10px;width:fit-content;max-width:100%;text-align:center;margin:0 auto 30px;padding:22px 44px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,rgba(255,77,109,.20),rgba(111,227,245,.10) 60%,rgba(26,152,255,.16));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 24px 60px -30px rgba(255,77,109,.7);transition:transform .25s,box-shadow .25s}
 .prize-banner:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 30px 70px -30px rgba(255,77,109,.85)}
-.pb-total{grid-row:span 2;display:flex;flex-direction:column;align-items:flex-start}
+.pb-total{display:flex;flex-direction:column;align-items:center}
 .pb-total small{font:400 13px/1 var(--pixel);letter-spacing:.14em;text-transform:uppercase;color:#ffd6de;margin-bottom:6px}
 .pb-total b{font:900 clamp(40px,6vw,64px)/.95 var(--display);letter-spacing:-.04em;background:linear-gradient(180deg,#fff,#ffd0da);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pb-items{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.pb-items li{font-size:14.5px;font-weight:600;line-height:1.2;padding:7px 11px;border-radius:10px;background:rgba(11,36,54,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.pb-items li.hot{background:rgba(26,152,255,.28);box-shadow:inset 0 0 0 1px rgba(120,190,255,.55)}
 .pb-go{font-weight:700;font-size:14px;color:#8fe9f8}
-@media (max-width:640px){.prize-banner{grid-template-columns:1fr;text-align:center;justify-items:center}.pb-total{grid-row:auto;align-items:center}.pb-items{justify-content:center}}
 .hero .prize-banner{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.8,.2,1) .2s forwards}
 @media (prefers-reduced-motion:reduce){.hero .prize-banner{opacity:1;transform:none;animation:none}}
 .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(36px,5vw,56px)}
@@ -753,17 +760,6 @@ html{scroll-padding-top:110px}
     <p class="hero-sub">A two-week healthcare AI hackathon for middle and high school students. Spend winter break building AI that helps patients, caregivers and clinicians.</p>
     <a class="prize-banner" href="#prizes" aria-label="See all prizes: up to $59,768">
       <span class="pb-total"><small>Prize pool</small><b>$59,768</b></span>
-      <ul class="pb-items">
-        <li class="hot">$2,000 Momen credits per winner</li>
-        <li class="hot">$100 credits just for joining</li>
-        <li>Cash + Vraelis credits</li>
-        <li>CodeCrafters VIP</li>
-        <li>YouLearn Pro</li>
-        <li>Interview Cake for top 50</li>
-        <li>n8n Cloud Pro for 300 joiners</li>
-        <li>CleanShot X for winners</li>
-        <li>SSOJet Business for 5 teams</li>
-      </ul>
       <span class="pb-go">See every prize &rarr;</span>
     </a>
     <div class="hero-cta">
@@ -1029,7 +1025,7 @@ html{scroll-padding-top:110px}
     <h2 id="sponsor-h">Backed by teams who build</h2>
     <div id="sponsorTitle"></div>
     <p class="tier-label">Prize sponsors</p>
-    <div class="logos" id="sponsorLogos"></div>
+    <div class="marquee" id="sponsorLogos" role="region" aria-label="Prize sponsors"></div>
     <p class="sponsor-cta">Interested in sponsoring FROSTBYTE? Email <a class="text-link" href="mailto:sponsorships@frostbytehacks.org">sponsorships@frostbytehacks.org</a>.</p>
   </div>
 </section>
@@ -1171,8 +1167,13 @@ const SPONSORS = [
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.getElementById('sponsorTitle').innerHTML = SPONSORS.filter(s => s.tier === 'title').map(s => `<div class="title-sp"><div class="sp-logo">${s.id === 'vraelis' ? '<svg aria-hidden="true"><use href="#vr-mark"/></svg>' : ''}${esc(s.name)}</div>
     <div><span class="badge">Title sponsor</span><p>${esc(s.blurb || '')}</p><div class="sp-links"><a href="${esc(s.url)}" target="_blank" rel="noopener">Visit ${esc(s.url.replace(/^https?:\/\/(www\.)?|\/$/g,''))}</a>${s.linkedin ? `<a href="${esc(s.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ''}</div></div></div>`).join('');
-  document.getElementById('sponsorLogos').innerHTML = SPONSORS.filter(s => s.tier === 'prize').map(s =>
-    `<a class="logo-tile" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}">${s.logo ? `<img${s.icon ? ' class="icon"' : ''} src="${esc(s.logo)}" alt="" height="36">` : ''}${s.icon || !s.logo ? `<span>${esc(s.name)}</span>` : ''}</a>`).join('');
+  const prize = SPONSORS.filter(s => s.tier === 'prize');
+  const tile = (s, hidden) => `<a class="mq-logo" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}"${hidden ? ' tabindex="-1"' : ''}>${s.logo ? `<img${s.icon ? ' class="icon"' : ''} src="${esc(s.logo)}" alt="" height="34">` : ''}${s.icon || !s.logo ? `<span>${esc(s.name)}</span>` : ''}</a>`;
+  // Each group repeats the list twice so it's wider than any screen; the second group is a copy for the seamless loop.
+  const group = hidden => `<div class="mq-group"${hidden ? ' aria-hidden="true"' : ''}>${[...prize, ...prize].map((s, i) => tile(s, hidden || i >= prize.length)).join('')}</div>`;
+  const box = document.getElementById('sponsorLogos');
+  box.innerHTML = `<div class="mq-track">${group(false)}${group(true)}</div>`;
+  box.style.setProperty('--mq-dur', `${prize.length * 7}s`);
 })();
 </script>
 <script>
